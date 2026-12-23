@@ -1,0 +1,67 @@
+@font-face{font-family:"Pirata One";src:url(fonts/PirataOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(fonts/IMFellEnglish-Regular.ttf);font-display:swap}
+:root{color-scheme:dark;--night:#0b0908;--bone:#e6dac3;--ash:#a89a83;--ember:#ff5a38;--soot:#1b1613;--head:"Pirata One","Old English Text MT",serif;--body:"IM Fell English","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--bone);font:20px/1.5 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--head);font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(52px,6.4vw,92px)}
+h2{font-size:clamp(40px,4.4vw,60px);margin-bottom:.35em}
+p{margin:.6em 0;max-width:46ch}
+a{color:var(--bone);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ember)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px}
+
+.hero{position:relative;min-height:max(100svh,720px);display:flex;align-items:center}
+#stage{position:absolute;inset:0;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .6s}
+#stage.on canvas{opacity:1}
+#stage canvas:active{cursor:grabbing}
+#still{position:absolute;right:10%;top:0;height:100%;width:55%;object-fit:contain;transition:opacity .6s}
+#stage.on #still{opacity:0}
+#load{position:absolute;right:28px;bottom:16px;margin:0;color:var(--ash)}
+.panel{position:relative;z-index:1;width:min(480px,40vw);margin-left:max(24px,5vw,calc((100vw - 1500px)/2 + 5vw));padding:40px 0;pointer-events:none}
+.panel button,.panel a{pointer-events:auto}
+.lede{font-size:22px;line-height:1.4;margin:.7em 0 1.3em}
+.menu{display:grid;justify-items:start}
+.menu button{font-size:32px;line-height:1.1;min-height:48px;color:var(--ash);transition:color .15s}
+.menu button:hover{color:var(--bone)}
+.menu button[aria-pressed=true]{color:var(--ember)}
+#skills{margin:14px 0 24px;min-height:7.2em;display:grid;align-content:start;gap:8px}
+#skills dt{font-family:var(--head);font-size:24px;line-height:1.1}
+#skills dd{margin:0;color:var(--ash);line-height:1.35;max-width:40ch}
+.set>div{display:flex;flex-wrap:wrap;gap:0 22px}
+.set button{min-height:44px;color:var(--ash);border-bottom:1px solid transparent}
+.set button:hover{color:var(--bone)}
+.set button[aria-pressed=true]{color:var(--bone);text-decoration:underline;text-decoration-color:var(--ember);text-decoration-thickness:2px;text-underline-offset:.3em}
+.hint{color:var(--ash);font-size:18px;line-height:1.4}
+.hint a{display:inline-block;padding:6px 0}
+.touch{display:none}
+@media(hover:none){.touch{display:inline}.mouse{display:none}}
+
+main{max-width:1500px;margin:auto;padding:0 max(24px,5vw)}
+main section{padding:clamp(56px,9vw,120px) 0 0}
+.city{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.shot img{display:block;width:100%;height:auto}
+.go{display:inline-block;font-size:24px;padding:8px 0;text-decoration-color:var(--ember);text-decoration-thickness:2px}
+.snd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;margin:24px 0 8px}
+.snd button{background:var(--soot);padding:18px 20px;min-height:72px;font-size:22px;line-height:1.2;transition:background .15s}
+.snd button:hover{background:#2a211c}
+.snd button[aria-pressed=true]{background:var(--ember);color:#1d0703}
+#smsg:empty{display:none}
+footer{max-width:1500px;margin:auto;padding:clamp(56px,9vw,120px) max(24px,5vw) 48px;color:var(--ash);font-size:18px}
+footer p{max-width:64ch}
+footer a{margin-right:1em}footer p:nth-child(2) a{margin-right:0}
+
+@media(max-width:1040px){
+  .hero{display:block;min-height:0}
+  #stage{position:relative;height:66svh;min-height:380px}
+  #still{right:0;width:100%}
+  #load{left:24px;right:auto}
+  .panel{width:auto;margin:0;padding:20px 24px 0}
+  .menu{display:flex;gap:0 26px;flex-wrap:wrap}
+  .menu button{font-size:28px}
+  #skills{min-height:0}
+  .city{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

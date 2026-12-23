@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival Game</title>
+<meta name="description" content="A game of tag in a dark medieval city. See the three characters in 3D, run through the city and hear its sounds.">
+<meta name="theme-color" content="#0b0908">
+<meta property="og:title" content="Survival Game">
+<meta property="og:description" content="A game of tag in a dark medieval city. See the characters in 3D, run through the city and hear its sounds.">
+<meta property="og:image" content="https://a-nelas.github.io/survival-game/img/share.jpg">
+<meta property="og:url" content="https://a-nelas.github.io/survival-game/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0908'/%3E%3Cpath d='M11 9a5 5 0 0110 0' fill='none' stroke='%23b3a48c' stroke-width='2'/%3E%3Crect x='9' y='9' width='14' height='17' rx='2' fill='%23b3a48c'/%3E%3Crect x='12' y='12' width='8' height='11' fill='%23ff4a2a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div id="stage"><img id="still" src="img/rogue.jpg" alt=""><canvas id="gl" role="img" aria-label="The Rogue in 3D, lit by a lantern"></canvas><p id="load" role="status"></p></div>
+  <div class="panel" id="panel">
+    <h1>Survival Game</h1>
+    <p class="lede">A game of tag in a dark medieval city. Whoever is caught joins the hunt. The last one free wins.</p>
+    <div class="menu" id="who" role="group" aria-label="Character">
+      <button data-c="rogue" aria-pressed="true">Rogue</button>
+      <button data-c="mage" aria-pressed="false">Mage</button>
+      <button data-c="berserk" aria-pressed="false">Berserk</button>
+    </div>
+    <dl id="skills"></dl>
+    <div class="set">
+      <div role="group" aria-label="Light" id="light"><button data-v="warm" aria-pressed="true">Runner’s lantern</button><button data-v="red" aria-pressed="false">Hunter’s lantern</button><button data-v="day" aria-pressed="false">Daylight</button></div>
+      <div role="group" aria-label="Pose" id="pose"><button data-v="Stand" aria-pressed="true">Stand</button><button data-v="Run" aria-pressed="false">Run</button><button id="near" aria-pressed="false">Closer</button></div>
+    </div>
+    <p class="hint"><span class="mouse">Move the mouse to carry the lantern. Drag to turn.</span><span class="touch">Tap to move the lantern. Drag sideways to turn.</span> <a id="get" href="models/rogue.glb" download>Download the 3D model</a></p>
+  </div>
+</section>
+
+<main>
+  <section class="city">
+    <a class="shot" href="city/"><img src="img/city.jpg" width="1600" height="1200" loading="lazy" alt="The city map seen from above: roofs, crooked lanes, a moat and a grove"></a>
+    <div>
+      <h2>The city</h2>
+      <p>400 by 300 metres of crooked lanes, stair streets, houses, a cathedral, a castle and a grove, with caves and catacombs underneath.</p>
+      <p>Pick any spot on the map, drop in and run. You can climb ledges, slide, break the weak walls and light a lantern.</p>
+      <p><a class="go" href="city/">Open the map</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The sounds</h2>
+    <p>Best with headphones, in a quiet room.</p>
+    <div class="snd" id="snd">
+      <button data-s="village-night-loop" data-loop>Empty streets at night</button>
+      <button data-s="cave-loop" data-loop>Deep in the caves</button>
+      <button data-s="whispers-stereo">Whispers at your ear</button>
+      <button data-s="hide-loop" data-loop>Hiding</button>
+      <button data-s="chase-drums-loop" data-loop>The chase</button>
+      <button data-s="chase-close-loop" data-loop>Almost caught</button>
+    </div>
+    <p id="smsg" role="status"></p>
+    <p><a class="go" href="sounds/">Hear every sound</a></p>
+  </section>
+</main>
+<footer>
+  <p>In development in Unreal Engine 5. This page shows lighter copies of the game’s models and an early, plain version of the city.</p>
+  <p>Character bodies: <a href="http://www.makehumancommunity.org/">MakeHuman</a>. Surfaces: <a href="https://polyhaven.com/">Poly Haven</a>. Sound recordings: <a href="sounds/credits.csv">full list</a>. All CC0.</p>
+  <p><a href="https://github.com/a-nelas/survival-game">Files on GitHub</a> <a href="https://a-nelas.github.io/">More projects by a&#8209;nelas</a></p>
+</footer>
+<script type="module" src="viewer.js"></script>
+<script>
+{const box=document.getElementById('snd'),msg=document.getElementById('smsg'),live={};let ac;
+box.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s;
+  if(live[k]){live[k].stop();return}
+  ac??=new AudioContext();ac.resume();b.setAttribute('aria-pressed','true');msg.textContent='';let off=false;live[k]={stop(){off=true;done()}};
+  const done=()=>{delete live[k];b.setAttribute('aria-pressed','false')};
+  try{const r=await fetch('sounds/'+k+'.flac');if(!r.ok)throw 0;const buf=await ac.decodeAudioData(await r.arrayBuffer());if(off)return;
+    const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop='loop' in b.dataset;g.gain.value=.8;s.connect(g).connect(ac.destination);s.onended=()=>{if(live[k]?.s===s)done()};s.start();
+    live[k]={s,stop(){g.gain.setTargetAtTime(0,ac.currentTime,.08);s.stop(ac.currentTime+.4);done()}}
+  }catch{if(!off)done();msg.textContent='That sound could not be loaded. Check your connection and try again.'}};
+for(const b of box.children)b.setAttribute('aria-pressed','false')}
+</script>
+</body>
+</html>

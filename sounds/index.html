@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The sounds, Survival Game</title>
+<meta name="description" content="Every sound of a dark medieval game of tag: footsteps, breathing, whispers, chases and bells.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Pirata One";src:url(../fonts/PirataOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(../fonts/IMFellEnglish-Regular.ttf);font-display:swap}
+:root{color-scheme:dark;--bg:#0b0908;--up:#1f1c1a;--ink:#e6dac3;--dim:#b3a89b;--red:#ff4a36;--line:#3a3430}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Pirata One",serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:28px;margin:36px 0 6px}
+a{color:var(--ink);text-underline-offset:.2em}.back a{display:inline-block;padding:8px 0}
+p{margin:6px 0;max-width:68ch;color:var(--dim)}
+.in{max-width:1240px;margin:auto;padding:22px max(16px,4vw)}
+#scene{display:block;width:100%;height:clamp(230px,38vw,430px);background:#0b0a0a}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select{font:400 18px "IM Fell English",Georgia,serif;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#0b0908}
+.go{background:var(--red);border-color:var(--red);color:#1a0502}.go[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+label{display:flex;gap:10px;align-items:center;color:var(--dim)}label.wide{flex:1 1 280px}
+input[type=range]{flex:1;accent-color:var(--red);height:44px}
+output{color:var(--ink);font-weight:600;min-width:4.2em}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.item b{display:block}.item span{color:var(--dim);font-size:18px;line-height:1.35}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));column-gap:44px}
+.play{width:172px;padding:8px 10px;text-align:left;line-height:1.2}@media(max-width:480px){.play{width:128px}}
+</style></head><body>
+<svg id="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A runner with a torch and a hunter with a red light below a dark castle">
+<defs>
+<linearGradient id="w"><stop stop-color="#ffc27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
+<linearGradient id="r"><stop stop-color="#ff4a36" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a36" stop-opacity="0"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b0a0a"/><stop offset="1" stop-color="#2c2522"/></linearGradient>
+<g id="man"><circle cx="8" cy="-92" r="9.5"/><path d="M-4-80Q8-84 14-76L17-44 4-40-8-44Z"/>
+<path d="M-2-74-20-58-8-46M13-72 28-60 40-68" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M2-44 24-26 18-2 28-2M4-44-6-22-30-16-34-8" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
+<path fill="url(#sky)" d="M0 0H1200V430H0z"/>
+<circle cx="1010" cy="78" r="34" fill="#d8cdb8" opacity=".8"/>
+<path fill="#1b1817" d="M0 330V210L70 160 140 210V240H250V120H262V104H274V120H290V104H302V120H318V104H330V120H342V200H430V70L462 10 494 70V200H560V150H572V136H584V150H600V136H612V150H626V230H760L800 150 840 230H930V190L965 120 1000 190V250H1200V330z"/>
+<path fill="#100e0d" d="M0 350V270L60 225 120 270V290H200L262 232 324 290H400V262H520L575 205 630 262V300H740V282H752V262H760V282H772V300H880L950 222 1020 300H1090V255L1130 210 1170 255V300H1200V350z"/>
+<path stroke="#100e0d" stroke-width="7" fill="none" d="M700 350V240L660 200M700 270 735 222M700 252 682 190M735 222 730 196"/>
+<path fill="#a8602a" d="M256 262h12v16h-12zM570 238h10v15h-10zM945 258h12v16h-12z"/>
+<rect id="ground" y="345" width="1200" height="85" fill="#34302d"/><path stroke="#0b0a0a" stroke-width="3" d="M0 346H1200"/>
+<g id="hunter"><path fill="url(#r)" d="M14-64 330-130V0H60z"/><use href="#man" fill="#080707" stroke="#080707"/><circle cx="15" cy="-64" r="5" fill="#ff4a36"/></g>
+<g transform="translate(850 352)"><path fill="url(#w)" d="M14-64 350-140V0H60z"/><use href="#man" fill="#080707" stroke="#080707"/><circle cx="15" cy="-64" r="5" fill="#ffc27a"/></g>
+</svg>
+<main><div class="in">
+<p class="back"><a href="../">Survival Game</a></p><h1>The sounds</h1>
+<p>Put on headphones. Choose how you move, switch someone else on, or do both. The other person circles behind you at the distance you set.</p>
+<div class="row" id="you" role="group" aria-label="Your movement"><button class="go" data-m="Walk" aria-pressed="false">You walk</button><button class="go" data-m="Run" aria-pressed="false">You run</button><button class="go" data-m="Quiet" aria-pressed="false">You crouch</button>
+<label class="wide">Your breathing <input id="air" type="range" min="0" max="200" step="10" value="100"><output id="aout"></output></label></div>
+<div class="row"><button class="go" id="them" aria-pressed="false">Someone moving: off</button>
+<label class="wide">Their distance <input id="dist" type="range" min="1" max="50" value="12"><output id="dout"></output></label></div>
+<div class="row"><label>Ground <select id="surf"></select></label><label>Their pace <select id="his"><option value="Run">Running</option><option value="Walk">Walking</option><option value="Quiet">Crouching</option><option value="Soft">Soft steps</option></select></label></div>
+<p id="msg" role="status">Running carries 40 m, walking 25 m, soft steps 20 m and crouching 12 m. Their breathing joins in below 18 m.</p>
+<h2>Every sound</h2><p>One button per sound. Sounds with several versions play a different one each time.</p>
+<div id="list"></div><p>Built from public-domain (CC0) recordings, mostly from Freesound. <a href="credits.csv">All recordings and their creators</a>. Heartbeats, drums, strings, wind rush and smoke hiss are computer-made.</p></div>
+</main>
+<script>{
+const S=[{"p": "Footsteps/Stone/Step_Stone_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: cobbled streets, castle floors and stairs"},
+{"p": "Footsteps/Stone/Step_Stone_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: cobbled streets, castle floors and stairs"},
+{"p": "Footsteps/Stone/Step_Stone_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: cobbled streets, castle floors and stairs"},
+{"p": "Footsteps/Wood/Step_Wood_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: plank floors, bridges and lofts"},
+{"p": "Footsteps/Wood/Step_Wood_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: plank floors, bridges and lofts"},
+{"p": "Footsteps/Wood/Step_Wood_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: plank floors, bridges and lofts"},
+{"p": "Footsteps/Grass/Step_Grass_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: meadows and graveyards"},
+{"p": "Footsteps/Grass/Step_Grass_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: meadows and graveyards"},
+{"p": "Footsteps/Grass/Step_Grass_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: meadows and graveyards"},
+{"p": "Footsteps/Gravel/Step_Gravel_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: paths and ruins"},
+{"p": "Footsteps/Gravel/Step_Gravel_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: paths and ruins"},
+{"p": "Footsteps/Gravel/Step_Gravel_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: paths and ruins"},
+{"p": "Footsteps/Mud/Step_Mud_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: lanes, farmyards and swamp"},
+{"p": "Footsteps/Mud/Step_Mud_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: lanes, farmyards and swamp"},
+{"p": "Footsteps/Mud/Step_Mud_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: lanes, farmyards and swamp"},
+{"p": "Footsteps/Leaves/Step_Leaves_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: forest floor"},
+{"p": "Footsteps/Leaves/Step_Leaves_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: forest floor"},
+{"p": "Footsteps/Leaves/Step_Leaves_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: forest floor"},
+{"p": "Footsteps/Rock/Step_Rock_Run", "g": "Footsteps", "n": 6, "l": false, "d": "Running: caves and crypts"},
+{"p": "Footsteps/Rock/Step_Rock_Walk", "g": "Footsteps", "n": 6, "l": false, "d": "Walking: caves and crypts"},
+{"p": "Footsteps/Rock/Step_Rock_Quiet", "g": "Footsteps", "n": 5, "l": false, "d": "Crouching or sneaking: caves and crypts"},
+{"p": "Movement/Cloth_Run", "g": "Movement", "n": 5, "l": false, "d": "Cloak and leather while running, one per step"},
+{"p": "Movement/Jump", "g": "Movement", "n": 3, "l": false, "d": "Push-off for a jump"},
+{"p": "Movement/Land_Light", "g": "Movement", "n": 3, "l": false, "d": "Landing from a jump or low ledge"},
+{"p": "Movement/Land_Hard", "g": "Movement", "n": 3, "l": false, "d": "Landing from a high drop"},
+{"p": "Movement/Slide_Start", "g": "Movement", "n": 3, "l": false, "d": "Dropping into a slide"},
+{"p": "Movement/Slide_Loop", "g": "Movement", "n": 0, "l": true, "d": "Sliding over dirt and stone, loops until the slide ends"},
+{"p": "Movement/Slide_End", "g": "Movement", "n": 2, "l": false, "d": "Getting up from a slide"},
+{"p": "Movement/Vault", "g": "Movement", "n": 3, "l": false, "d": "Hands slap the wall and the body swings over"},
+{"p": "Movement/Torch_Light", "g": "Movement", "n": 0, "l": false, "d": "A torch catches fire"},
+{"p": "Movement/Torch_Snuff", "g": "Movement", "n": 0, "l": false, "d": "A torch is put out"},
+{"p": "Movement/Torch_Loop", "g": "Movement", "n": 0, "l": true, "d": "A torch held in the hand, burning and crackling"},
+{"p": "Breath/Runner_Run_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Your breathing while running: quick, but well under your steps"},
+{"p": "Breath/Runner_Walk_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Your breathing while walking: slow and easy"},
+{"p": "Breath/Runner_Crouch_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Your breathing while crouching: held low, almost nothing"},
+{"p": "Breath/Runner_Calm_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Runner breathing, ability ready"},
+{"p": "Breath/Runner_Heavy_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Runner out of breath, ability recharging"},
+{"p": "Breath/Hunter_Ragged_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Hunter breathing, heard as they close in"},
+{"p": "Breath/Sharp_Inhale", "g": "Breathing", "n": 3, "l": false, "d": "A sharp breath, right behind you"},
+{"p": "Breath/Heartbeat_Slow_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Heartbeat when the final hunt begins"},
+{"p": "Breath/Heartbeat_Fast_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Heartbeat with a hunter very close"},
+{"p": "Whispers/Whisper_Ear", "g": "Whispers", "n": 6, "l": false, "d": "Voices right at one ear, no real words"},
+{"p": "Tag/Swing_Miss", "g": "Tagging", "n": 4, "l": false, "d": "A hunter swings and misses"},
+{"p": "Tag/Tag_Hit", "g": "Tagging", "n": 4, "l": false, "d": "A hand seizes the runner"},
+{"p": "Tag/Caught_Change", "g": "Tagging", "n": 0, "l": false, "d": "The two seconds in which a caught runner turns into a hunter"},
+{"p": "Abilities/Ghost_Smoke_Throw", "g": "Abilities", "n": 0, "l": false, "d": "A smoke pot is thrown"},
+{"p": "Abilities/Ghost_Smoke_Bounce", "g": "Abilities", "n": 3, "l": false, "d": "The clay pot knocks on the ground"},
+{"p": "Abilities/Ghost_Smoke_Pop", "g": "Abilities", "n": 0, "l": false, "d": "The pot bursts and smoke rushes out"},
+{"p": "Abilities/Ghost_Smoke_Loop", "g": "Abilities", "n": 0, "l": true, "d": "Smoke hissing, loops while the cloud lasts"},
+{"p": "Rounds/Countdown_Tick", "g": "Rounds", "n": 0, "l": false, "d": "Each second of the head start: a knock on a great door"},
+{"p": "Rounds/Hunt_Begins", "g": "Rounds", "n": 0, "l": false, "d": "The head start ends: a war horn and one drum"},
+{"p": "Rounds/Final_Hunt", "g": "Rounds", "n": 0, "l": false, "d": "The final hunt starts: the church bell tolls and wolves answer"},
+{"p": "Rounds/Player_Caught_Far", "g": "Rounds", "n": 0, "l": false, "d": "Someone else was caught: a distant bell tolls"},
+{"p": "Rounds/Last_Runner", "g": "Rounds", "n": 0, "l": false, "d": "You are the last one not caught: whispers rise, then stop dead"},
+{"p": "Rounds/Bell_Toll", "g": "Rounds", "n": 3, "l": false, "d": "Time is running out: one slow stroke of a great bell far away"},
+{"p": "Rounds/Bell_Caught", "g": "Rounds", "n": 1, "l": false, "d": "Someone was caught: a small cracked bell struck twice, fast, then choked"},
+{"p": "Rounds/Win", "g": "Rounds", "n": 0, "l": false, "d": "You survived until dawn: bells and an opening chord"},
+{"p": "Rounds/Lose", "g": "Rounds", "n": 0, "l": false, "d": "You lost the round: a low growl under a dying bell"},
+{"p": "Tension/Chase_Drums_Loop", "g": "Chase and hiding", "n": 0, "l": true, "d": "Chase layer: war drums at running pace"},
+{"p": "Tension/Chase_Close_Loop", "g": "Chase and hiding", "n": 0, "l": true, "d": "Chase layer: strained strings when the hunter is almost on you"},
+{"p": "Tension/Wind_Rush_Loop", "g": "Chase and hiding", "n": 0, "l": true, "d": "Chase layer: air tearing past your ears at full speed"},
+{"p": "Tension/Hide_Loop", "g": "Chase and hiding", "n": 0, "l": true, "d": "Hiding: almost nothing, a faint ringing in the ears and air that seems to listen"},
+{"p": "Tension/Hide_Enter", "g": "Chase and hiding", "n": 0, "l": false, "d": "The chase drops away: sound is sucked out and only your pulse is left"},
+{"p": "Tension/Spotted", "g": "Chase and hiding", "n": 0, "l": false, "d": "The hunter sees you: a shriek of strings and a drum"},
+{"p": "Breath/Hiding_Breath_Loop", "g": "Breathing", "n": 0, "l": true, "d": "Trying not to be heard: shaky, held breaths"},
+{"p": "Menu/Hover", "g": "Menu", "n": 0, "l": false, "d": "Pointing at a menu item: a fingertip on wood"},
+{"p": "Menu/Select", "g": "Menu", "n": 0, "l": false, "d": "Choosing a menu item: an iron latch"},
+{"p": "Menu/Back", "g": "Menu", "n": 0, "l": false, "d": "Going back"},
+{"p": "Ambience/Village_Night_Loop", "g": "Ambience", "n": 0, "l": true, "d": "Empty streets: wind between houses, a far dog and a creaking sign"},
+{"p": "Ambience/Forest_Night_Loop", "g": "Ambience", "n": 0, "l": true, "d": "Forest and graveyard: wind in branches, an owl, far wolves"},
+{"p": "Ambience/Castle_Hall_Loop", "g": "Ambience", "n": 0, "l": true, "d": "Stone halls: a draught, settling beams, something behind a door"},
+{"p": "Ambience/Cave_Loop", "g": "Ambience", "n": 0, "l": true, "d": "Caves and crypts: dripping water and deep air"},
+{"p": "Ambience/Fire_Loop", "g": "Ambience", "n": 0, "l": true, "d": "A brazier or hearth, to place in the world"},
+{"p": "Ambience/Wolf", "g": "Ambience", "n": 3, "l": false, "d": "A wolf howls somewhere out there"},
+{"p": "Ambience/Raven", "g": "Ambience", "n": 3, "l": false, "d": "A raven, nearby"},
+{"p": "Ambience/Owl", "g": "Ambience", "n": 3, "l": false, "d": "An owl in the dark"},
+{"p": "Ambience/Wings", "g": "Ambience", "n": 3, "l": false, "d": "Wings burst out of the dark"},
+{"p": "Ambience/Door_Creak", "g": "Ambience", "n": 3, "l": false, "d": "An old door moves"},
+{"p": "Ambience/Chain", "g": "Ambience", "n": 2, "l": false, "d": "Chains shift"},
+{"p": "Ambience/Distant_Bell", "g": "Ambience", "n": 2, "l": false, "d": "A bell with nobody ringing it"},
+{"p": "Ambience/Distant_Door", "g": "Ambience", "n": 2, "l": false, "d": "A heavy door slams far inside"},
+{"p": "Ambience/Thunder_Far", "g": "Ambience", "n": 2, "l": false, "d": "Thunder beyond the hills"},
+{"p": "Ambience/Beast_Growl", "g": "Ambience", "n": 3, "l": false, "d": "Something large breathes close by"},
+{"p": "Ambience/Water_Drip", "g": "Ambience", "n": 5, "l": false, "d": "Single drips to place in caves and cellars"},
+{"p": "Objects/Door_Open_Quiet", "g": "Objects", "n": 3, "l": false, "d": "A door eased open: slow, faint creak"},
+{"p": "Objects/Door_Open", "g": "Objects", "n": 3, "l": false, "d": "A door pulled open: latch, then a short creak"},
+{"p": "Objects/Door_Slam", "g": "Objects", "n": 4, "l": false, "d": "A door thrown hard against its frame"},
+{"p": "Objects/Door_Shut", "g": "Objects", "n": 3, "l": false, "d": "A door closed normally: latch and thud"},
+{"p": "Objects/Door_Rattle", "g": "Objects", "n": 3, "l": false, "d": "A blocked door shaken in its frame"},
+{"p": "Objects/Wood_Topple", "g": "Objects", "n": 3, "l": false, "d": "Heavy furniture creaks as it tips over"},
+{"p": "Objects/Wood_Crash", "g": "Objects", "n": 4, "l": false, "d": "Heavy furniture hits a stone floor"},
+{"p": "Objects/Drag_Wood_Loop", "g": "Objects", "n": 0, "l": true, "d": "A crate dragged over stone, loops while it moves"},
+{"p": "Objects/Drag_Stop", "g": "Objects", "n": 3, "l": false, "d": "A dragged crate grinds to a halt"},
+{"p": "Objects/Pot_Knock", "g": "Objects", "n": 3, "l": false, "d": "A clay jug is nudged off its table"},
+{"p": "Objects/Pot_Break", "g": "Objects", "n": 4, "l": false, "d": "A clay jug shatters on stone"}];
+const $=i=>document.getElementById(i),ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const by=Object.fromEntries(S.map(s=>[s.p,s])),col={Stone:'#34302d',Wood:'#4b3322',Grass:'#26331d',Gravel:'#46403a',Mud:'#33261b',Leaves:'#4a3218',Rock:'#292523'};
+$('surf').innerHTML=Object.keys(col).map(s=>`<option>${s}</option>`).join('');
+let ac,out;const cache={},last={};
+const ctx=()=>{if(!ac){ac=new AudioContext();out=ac.createDynamicsCompressor();out.threshold.value=-6;out.ratio.value=8;const vol=ac.createGain();vol.gain.value=.8;out.connect(vol).connect(ac.destination)}ac.resume();return ac};
+const M={"Footsteps/Stone/Step_Stone_Run_01":["footsteps",0,17772],
+"Footsteps/Stone/Step_Stone_Run_02":["footsteps",18252,20448],
+"Footsteps/Stone/Step_Stone_Run_03":["footsteps",39180,20448],
+"Footsteps/Stone/Step_Stone_Run_04":["footsteps",60108,16883],
+"Footsteps/Stone/Step_Stone_Run_05":["footsteps",77471,20448],
+"Footsteps/Stone/Step_Stone_Run_06":["footsteps",98399,20448],
+"Footsteps/Stone/Step_Stone_Walk_01":["footsteps",119327,24288],
+"Footsteps/Stone/Step_Stone_Walk_02":["footsteps",144095,8480],
+"Footsteps/Stone/Step_Stone_Walk_03":["footsteps",153055,24288],
+"Footsteps/Stone/Step_Stone_Walk_04":["footsteps",177823,24288],
+"Footsteps/Stone/Step_Stone_Walk_05":["footsteps",202591,14592],
+"Footsteps/Stone/Step_Stone_Walk_06":["footsteps",217663,24288],
+"Footsteps/Stone/Step_Stone_Quiet_01":["footsteps",242431,24288],
+"Footsteps/Stone/Step_Stone_Quiet_02":["footsteps",267199,24288],
+"Footsteps/Stone/Step_Stone_Quiet_03":["footsteps",291967,24288],
+"Footsteps/Stone/Step_Stone_Quiet_04":["footsteps",316735,24288],
+"Footsteps/Stone/Step_Stone_Quiet_05":["footsteps",341503,22272],
+"Footsteps/Wood/Step_Wood_Run_01":["footsteps",364255,13872],
+"Footsteps/Wood/Step_Wood_Run_02":["footsteps",378607,20447],
+"Footsteps/Wood/Step_Wood_Run_03":["footsteps",399534,15312],
+"Footsteps/Wood/Step_Wood_Run_04":["footsteps",415326,10680],
+"Footsteps/Wood/Step_Wood_Run_05":["footsteps",426486,14592],
+"Footsteps/Wood/Step_Wood_Run_06":["footsteps",441558,20429],
+"Footsteps/Wood/Step_Wood_Walk_01":["footsteps",462467,11140],
+"Footsteps/Wood/Step_Wood_Walk_02":["footsteps",474087,15313],
+"Footsteps/Wood/Step_Wood_Walk_03":["footsteps",489880,24288],
+"Footsteps/Wood/Step_Wood_Walk_04":["footsteps",514648,24288],
+"Footsteps/Wood/Step_Wood_Walk_05":["footsteps",539416,8828],
+"Footsteps/Wood/Step_Wood_Walk_06":["footsteps",548724,24288],
+"Footsteps/Wood/Step_Wood_Quiet_01":["footsteps",573492,16272],
+"Footsteps/Wood/Step_Wood_Quiet_02":["footsteps",590244,19152],
+"Footsteps/Wood/Step_Wood_Quiet_03":["footsteps",609876,22273],
+"Footsteps/Wood/Step_Wood_Quiet_04":["footsteps",632629,13389],
+"Footsteps/Wood/Step_Wood_Quiet_05":["footsteps",646498,17309],
+"Footsteps/Grass/Step_Grass_Run_01":["footsteps",664287,18192],
+"Footsteps/Grass/Step_Grass_Run_02":["footsteps",682959,20448],
+"Footsteps/Grass/Step_Grass_Run_03":["footsteps",703887,13872],
+"Footsteps/Grass/Step_Grass_Run_04":["footsteps",718239,10119],
+"Footsteps/Grass/Step_Grass_Run_05":["footsteps",728838,18671],
+"Footsteps/Grass/Step_Grass_Run_06":["footsteps",747989,20213],
+"Footsteps/Grass/Step_Grass_Walk_01":["footsteps",768682,24288],
+"Footsteps/Grass/Step_Grass_Walk_02":["footsteps",793450,8888],
+"Footsteps/Grass/Step_Grass_Walk_03":["footsteps",802818,22367],
+"Footsteps/Grass/Step_Grass_Walk_04":["footsteps",825665,23472],
+"Footsteps/Grass/Step_Grass_Walk_05":["footsteps",849617,23232],
+"Footsteps/Grass/Step_Grass_Walk_06":["footsteps",873329,12000],
+"Footsteps/Grass/Step_Grass_Quiet_01":["footsteps",885809,24288],
+"Footsteps/Grass/Step_Grass_Quiet_02":["footsteps",910577,8593],
+"Footsteps/Grass/Step_Grass_Quiet_03":["footsteps",919650,22364],
+"Footsteps/Grass/Step_Grass_Quiet_04":["footsteps",942494,23472],
+"Footsteps/Grass/Step_Grass_Quiet_05":["footsteps",966446,23232],
+"Footsteps/Gravel/Step_Gravel_Run_01":["footsteps",990158,20448],
+"Footsteps/Gravel/Step_Gravel_Run_02":["footsteps",1011086,10636],
+"Footsteps/Gravel/Step_Gravel_Run_03":["footsteps",1022202,11972],
+"Footsteps/Gravel/Step_Gravel_Run_04":["footsteps",1034654,10404],
+"Footsteps/Gravel/Step_Gravel_Run_05":["footsteps",1045538,9869],
+"Footsteps/Gravel/Step_Gravel_Run_06":["footsteps",1055887,13392],
+"Footsteps/Gravel/Step_Gravel_Walk_01":["footsteps",1069759,16513],
+"Footsteps/Gravel/Step_Gravel_Walk_02":["footsteps",1086752,12192],
+"Footsteps/Gravel/Step_Gravel_Walk_03":["footsteps",1099424,12912],
+"Footsteps/Gravel/Step_Gravel_Walk_04":["footsteps",1112816,8459],
+"Footsteps/Gravel/Step_Gravel_Walk_05":["footsteps",1121755,14832],
+"Footsteps/Gravel/Step_Gravel_Walk_06":["footsteps",1137067,24168],
+"Footsteps/Gravel/Step_Gravel_Quiet_01":["footsteps",1161715,16513],
+"Footsteps/Gravel/Step_Gravel_Quiet_02":["footsteps",1178708,12912],
+"Footsteps/Gravel/Step_Gravel_Quiet_03":["footsteps",1192100,14832],
+"Footsteps/Gravel/Step_Gravel_Quiet_04":["footsteps",1207412,18193],
+"Footsteps/Gravel/Step_Gravel_Quiet_05":["footsteps",1226085,11952],
+"Footsteps/Mud/Step_Mud_Run_01":["footsteps",1238517,10049],
+"Footsteps/Mud/Step_Mud_Run_02":["footsteps",1249046,10134],
+"Footsteps/Mud/Step_Mud_Run_03":["footsteps",1259660,11077],
+"Footsteps/Mud/Step_Mud_Run_04":["footsteps",1271217,10271],
+"Footsteps/Mud/Step_Mud_Run_05":["footsteps",1281968,10102],
+"Footsteps/Mud/Step_Mud_Run_06":["footsteps",1292550,12613],
+"Footsteps/Mud/Step_Mud_Walk_01":["footsteps",1305643,8887],
+"Footsteps/Mud/Step_Mud_Walk_02":["footsteps",1315010,24289],
+"Footsteps/Mud/Step_Mud_Walk_03":["footsteps",1339779,8697],
+"Footsteps/Mud/Step_Mud_Walk_04":["footsteps",1348956,24289],
+"Footsteps/Mud/Step_Mud_Walk_05":["footsteps",1373725,11077],
+"Footsteps/Mud/Step_Mud_Walk_06":["footsteps",1385282,24176],
+"Footsteps/Mud/Step_Mud_Quiet_01":["footsteps",1409938,8592],
+"Footsteps/Mud/Step_Mud_Quiet_02":["footsteps",1419010,8352],
+"Footsteps/Mud/Step_Mud_Quiet_03":["footsteps",1427842,10753],
+"Footsteps/Mud/Step_Mud_Quiet_04":["footsteps",1439075,8353],
+"Footsteps/Mud/Step_Mud_Quiet_05":["footsteps",1447908,8112],
+"Footsteps/Leaves/Step_Leaves_Run_01":["footsteps",1456500,20448],
+"Footsteps/Leaves/Step_Leaves_Run_02":["footsteps",1477428,20448],
+"Footsteps/Leaves/Step_Leaves_Run_03":["footsteps",1498356,14112],
+"Footsteps/Leaves/Step_Leaves_Run_04":["footsteps",1512948,20448],
+"Footsteps/Leaves/Step_Leaves_Run_05":["footsteps",1533876,19633],
+"Footsteps/Leaves/Step_Leaves_Run_06":["footsteps",1553989,20447],
+"Footsteps/Leaves/Step_Leaves_Walk_01":["footsteps",1574916,24288],
+"Footsteps/Leaves/Step_Leaves_Walk_02":["footsteps",1599684,9468],
+"Footsteps/Leaves/Step_Leaves_Walk_03":["footsteps",1609632,24288],
+"Footsteps/Leaves/Step_Leaves_Walk_04":["footsteps",1634400,8550],
+"Footsteps/Leaves/Step_Leaves_Walk_05":["footsteps",1643430,24288],
+"Footsteps/Leaves/Step_Leaves_Walk_06":["footsteps",1668198,9004],
+"Footsteps/Leaves/Step_Leaves_Quiet_01":["footsteps",1677682,24288],
+"Footsteps/Leaves/Step_Leaves_Quiet_02":["footsteps",1702450,24288],
+"Footsteps/Leaves/Step_Leaves_Quiet_03":["footsteps",1727218,24288],
+"Footsteps/Leaves/Step_Leaves_Quiet_04":["footsteps",1751986,24288],
+"Footsteps/Leaves/Step_Leaves_Quiet_05":["footsteps",1776754,24288],
+"Footsteps/Rock/Step_Rock_Run_01":["footsteps",1801522,27259],
+"Footsteps/Rock/Step_Rock_Run_02":["footsteps",1829261,21115],
+"Footsteps/Rock/Step_Rock_Run_03":["footsteps",1850856,24697],
+"Footsteps/Rock/Step_Rock_Run_04":["footsteps",1876033,27220],
+"Footsteps/Rock/Step_Rock_Run_05":["footsteps",1903733,26565],
+"Footsteps/Rock/Step_Rock_Run_06":["footsteps",1930778,31742],
+"Footsteps/Rock/Step_Rock_Walk_01":["footsteps",1963000,31144],
+"Footsteps/Rock/Step_Rock_Walk_02":["footsteps",1994624,31112],
+"Footsteps/Rock/Step_Rock_Walk_03":["footsteps",2026216,26986],
+"Footsteps/Rock/Step_Rock_Walk_04":["footsteps",2053682,26828],
+"Footsteps/Rock/Step_Rock_Walk_05":["footsteps",2080990,29782],
+"Footsteps/Rock/Step_Rock_Walk_06":["footsteps",2111252,34230],
+"Footsteps/Rock/Step_Rock_Quiet_01":["footsteps",2145962,30813],
+"Footsteps/Rock/Step_Rock_Quiet_02":["footsteps",2177255,27606],
+"Footsteps/Rock/Step_Rock_Quiet_03":["footsteps",2205341,30204],
+"Footsteps/Rock/Step_Rock_Quiet_04":["footsteps",2236025,31809],
+"Footsteps/Rock/Step_Rock_Quiet_05":["footsteps",2268314,30510],
+"Movement/Cloth_Run_01":["movement",0,15802],
+"Movement/Cloth_Run_02":["movement",16282,15773],
+"Movement/Cloth_Run_03":["movement",32535,15872],
+"Movement/Cloth_Run_04":["movement",48887,15944],
+"Movement/Cloth_Run_05":["movement",65311,15471],
+"Movement/Jump_01":["movement",81262,20277],
+"Movement/Jump_02":["movement",102019,20528],
+"Movement/Jump_03":["movement",123027,20854],
+"Movement/Land_Light_01":["movement",144361,22179],
+"Movement/Land_Light_02":["movement",167020,20467],
+"Movement/Land_Light_03":["movement",187967,21741],
+"Movement/Land_Hard_01":["movement",210188,25158],
+"Movement/Land_Hard_02":["movement",235826,27978],
+"Movement/Land_Hard_03":["movement",264284,27956],
+"Movement/Slide_Start_01":["movement",292720,26869],
+"Movement/Slide_Start_02":["movement",320069,26830],
+"Movement/Slide_Start_03":["movement",347379,26847],
+"Movement/Slide_Loop":["movement",374706,96000],
+"Movement/Slide_End_01":["movement",471186,27129],
+"Movement/Slide_End_02":["movement",498795,28800],
+"Movement/Vault_01":["movement",528075,40146],
+"Movement/Vault_02":["movement",568701,40608],
+"Movement/Vault_03":["movement",609789,40800],
+"Movement/Torch_Light":["movement",651069,89740],
+"Movement/Torch_Snuff":["movement",741289,36985],
+"Movement/Torch_Loop":["movement",778754,576000],
+"Breath/Runner_Run_Loop":["breath",0,239040],
+"Breath/Runner_Walk_Loop":["breath",239520,443520],
+"Breath/Runner_Crouch_Loop":["breath",683520,385920],
+"Breath/Runner_Calm_Loop":["breath",1069920,443520],
+"Breath/Runner_Heavy_Loop":["breath",1513920,239040],
+"Breath/Hunter_Ragged_Loop":["breath",1753440,389760],
+"Breath/Sharp_Inhale_01":["breath",2143680,21600],
+"Breath/Sharp_Inhale_02":["breath",2165760,21600],
+"Breath/Sharp_Inhale_03":["breath",2187840,21600],
+"Breath/Heartbeat_Slow_Loop":["breath",2209920,320000],
+"Breath/Heartbeat_Fast_Loop":["breath",2530400,349091],
+"Whispers/Whisper_Ear_01":["whispers-stereo",0,105600],
+"Whispers/Whisper_Ear_02":["whispers-stereo",106080,105600],
+"Whispers/Whisper_Ear_03":["whispers-stereo",212160,105600],
+"Whispers/Whisper_Ear_04":["whispers-stereo",318240,105600],
+"Whispers/Whisper_Ear_05":["whispers-stereo",424320,105600],
+"Whispers/Whisper_Ear_06":["whispers-stereo",530400,105600],
+"Tag/Swing_Miss_01":["tag",0,26958],
+"Tag/Swing_Miss_02":["tag",27438,17935],
+"Tag/Swing_Miss_03":["tag",45853,17916],
+"Tag/Swing_Miss_04":["tag",64249,17418],
+"Tag/Tag_Hit_01":["tag",82147,33600],
+"Tag/Tag_Hit_02":["tag",116227,33600],
+"Tag/Tag_Hit_03":["tag",150307,33600],
+"Tag/Tag_Hit_04":["tag",184387,33600],
+"Tag/Caught_Change":["tag-stereo",0,168926],
+"Abilities/Sprinter_Burst_Start":["abilities",0,40267],
+"Abilities/Sprinter_Burst_Step_01":["abilities",40747,19200],
+"Abilities/Sprinter_Burst_Step_02":["abilities",60427,19200],
+"Abilities/Sprinter_Burst_Step_03":["abilities",80107,19200],
+"Abilities/Sprinter_Burst_Step_04":["abilities",99787,19200],
+"Abilities/Sprinter_Lunge":["abilities",119467,36415],
+"Abilities/Miss_Stumble_01":["abilities",156362,45370],
+"Abilities/Miss_Stumble_02":["abilities",202212,44285],
+"Abilities/Climber_Scrape_01":["abilities",246977,26400],
+"Abilities/Climber_Scrape_02":["abilities",273857,26400],
+"Abilities/Climber_Scrape_03":["abilities",300737,26400],
+"Abilities/Climber_Scrape_04":["abilities",327617,26400],
+"Abilities/Climber_Scrape_05":["abilities",354497,26400],
+"Abilities/Climber_Falling_Grit_01":["abilities",381377,46912],
+"Abilities/Climber_Falling_Grit_02":["abilities",428769,38925],
+"Abilities/Climber_Falling_Grit_03":["abilities",468174,43538],
+"Abilities/Climber_Pounce_Air":["abilities",512192,57600],
+"Abilities/Climber_Pounce_Land":["abilities",570272,42348],
+"Abilities/Trickster_Decoy_Start":["abilities-stereo",0,86404],
+"Abilities/Trickster_Decoy_Break":["abilities",613100,93555],
+"Abilities/Trickster_Disguise_On":["abilities",707135,72382],
+"Abilities/Trickster_Disguise_Flicker":["abilities",779997,67200],
+"Abilities/Ghost_Smoke_Throw":["abilities",847677,26330],
+"Abilities/Ghost_Smoke_Bounce_01":["abilities",874487,22079],
+"Abilities/Ghost_Smoke_Bounce_02":["abilities",897046,22079],
+"Abilities/Ghost_Smoke_Bounce_03":["abilities",919605,22079],
+"Abilities/Ghost_Smoke_Pop":["abilities",942164,99568],
+"Abilities/Ghost_Smoke_Loop":["abilities",1042212,192000],
+"Rounds/Countdown_Tick":["rounds-stereo",0,79226],
+"Rounds/Hunt_Begins":["rounds-stereo",79706,286410],
+"Rounds/Final_Hunt":["rounds-stereo",366596,475749],
+"Rounds/Player_Caught_Far":["rounds-stereo",842825,343131],
+"Rounds/Last_Runner":["rounds-stereo",1186436,262335],
+"Rounds/Bell_Toll_01":["rounds-stereo",1449251,478645],
+"Rounds/Bell_Toll_02":["rounds-stereo",1928376,476910],
+"Rounds/Bell_Toll_03":["rounds-stereo",2405766,474917],
+"Rounds/Bell_Caught_01":["rounds-stereo",2881163,151029],
+"Rounds/Win":["rounds-stereo",3032672,378021],
+"Rounds/Lose":["rounds-stereo",3411173,315217],
+"Tension/Chase_Drums_Loop":["chase-drums-loop",0,303158],
+"Tension/Chase_Close_Loop":["chase-close-loop",0,302400],
+"Tension/Wind_Rush_Loop":["wind-rush-loop",0,192000],
+"Tension/Hide_Loop":["hide-loop",0,576000],
+"Tension/Hide_Enter":["tension-stereo",0,198026],
+"Tension/Spotted":["tension-stereo",198506,120044],
+"Breath/Hiding_Breath_Loop":["breath",2879971,416640],
+"Menu/Hover":["menu",0,6609],
+"Menu/Select":["menu",7089,16465],
+"Menu/Back":["menu",24034,16448],
+"Ambience/Village_Night_Loop":["village-night-loop",0,720000],
+"Ambience/Forest_Night_Loop":["forest-night-loop",0,720000],
+"Ambience/Castle_Hall_Loop":["castle-hall-loop",0,672000],
+"Ambience/Cave_Loop":["cave-loop",0,588000],
+"Ambience/Fire_Loop":["fire-loop",0,336000],
+"Ambience/Wolf_01":["ambience",0,288453],
+"Ambience/Wolf_02":["ambience",288933,336884],
+"Ambience/Wolf_03":["ambience",626297,458479],
+"Ambience/Raven_01":["ambience",1085256,136162],
+"Ambience/Raven_02":["ambience",1221898,143160],
+"Ambience/Raven_03":["ambience",1365538,143159],
+"Ambience/Owl_01":["ambience",1509177,239438],
+"Ambience/Owl_02":["ambience",1749095,239865],
+"Ambience/Owl_03":["ambience",1989440,239186],
+"Ambience/Wings_01":["ambience",2229106,92738],
+"Ambience/Wings_02":["ambience",2322324,54530],
+"Ambience/Wings_03":["ambience",2377334,63746],
+"Ambience/Door_Creak_01":["ambience",2441560,136863],
+"Ambience/Door_Creak_02":["ambience",2578903,142503],
+"Ambience/Door_Creak_03":["ambience",2721886,142303],
+"Ambience/Chain_01":["ambience",2864669,141103],
+"Ambience/Chain_02":["ambience",3006252,135124],
+"Ambience/Distant_Bell_01":["ambience",3141856,466359],
+"Ambience/Distant_Bell_02":["ambience",3608695,485554],
+"Ambience/Distant_Door_01":["ambience",4094729,255766],
+"Ambience/Distant_Door_02":["ambience",4350975,248897],
+"Ambience/Thunder_Far_01":["ambience",4600352,428443],
+"Ambience/Thunder_Far_02":["ambience",5029275,428463],
+"Ambience/Beast_Growl_01":["ambience",5458218,232674],
+"Ambience/Beast_Growl_02":["ambience",5691372,231825],
+"Ambience/Beast_Growl_03":["ambience",5923677,230374],
+"Ambience/Water_Drip_01":["ambience",6154531,18412],
+"Ambience/Water_Drip_02":["ambience",6173423,18629],
+"Ambience/Water_Drip_03":["ambience",6192532,18692],
+"Ambience/Water_Drip_04":["ambience",6211704,18301],
+"Ambience/Water_Drip_05":["ambience",6230485,18820],
+"Objects/Door_Open_Quiet_01":["objects",0,66693],
+"Objects/Door_Open_Quiet_02":["objects",67173,66691],
+"Objects/Door_Open_Quiet_03":["objects",134344,66279],
+"Objects/Door_Open_01":["objects",201103,26955],
+"Objects/Door_Open_02":["objects",228538,27840],
+"Objects/Door_Open_03":["objects",256858,27239],
+"Objects/Door_Slam_01":["objects",284577,52800],
+"Objects/Door_Slam_02":["objects",337857,25212],
+"Objects/Door_Slam_03":["objects",363549,52800],
+"Objects/Door_Slam_04":["objects",416829,28692],
+"Objects/Door_Shut_01":["objects",446001,30682],
+"Objects/Door_Shut_02":["objects",477163,31612],
+"Objects/Door_Shut_03":["objects",509255,22930],
+"Objects/Door_Rattle_01":["objects",532665,25010],
+"Objects/Door_Rattle_02":["objects",558155,27103],
+"Objects/Door_Rattle_03":["objects",585738,30114],
+"Objects/Wood_Topple_01":["objects",616332,26649],
+"Objects/Wood_Topple_02":["objects",643461,29207],
+"Objects/Wood_Topple_03":["objects",673148,29760],
+"Objects/Wood_Crash_01":["objects",703388,62172],
+"Objects/Wood_Crash_02":["objects",766040,47794],
+"Objects/Wood_Crash_03":["objects",814314,36596],
+"Objects/Wood_Crash_04":["objects",851390,53258],
+"Objects/Drag_Wood_Loop":["objects",905128,216000],
+"Objects/Drag_Stop_01":["objects",1121608,25496],
+"Objects/Drag_Stop_02":["objects",1147584,19152],
+"Objects/Drag_Stop_03":["objects",1167216,20956],
+"Objects/Pot_Knock_01":["objects",1188652,22952],
+"Objects/Pot_Knock_02":["objects",1212084,16876],
+"Objects/Pot_Knock_03":["objects",1229440,24000],
+"Objects/Pot_Break_01":["objects",1253920,72000],
+"Objects/Pot_Break_02":["objects",1326400,72000],
+"Objects/Pot_Break_03":["objects",1398880,72000],
+"Objects/Pot_Break_04":["objects",1471360,72000]};// sound: [file, first sample, samples]
+const RATE={'footsteps':48000,'movement':48000,'breath':48000,'whispers-stereo':48000,'tag':48000,'tag-stereo':48000,'abilities':48000,'abilities-stereo':48000,'rounds-stereo':48000,'chase-drums-loop':24000,'chase-close-loop':24000,'wind-rush-loop':24000,'hide-loop':24000,'tension-stereo':48000,'menu':48000,'village-night-loop':24000,'forest-night-loop':24000,'castle-hall-loop':24000,'cave-loop':24000,'fire-loop':24000,'ambience':48000,'objects':48000};
+const sheet=k=>cache[k]??=fetch(k+'.flac').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ctx().decodeAudioData(b)).catch(e=>{delete cache[k];$('msg').textContent='A sound could not be loaded. Check your connection and try again.';throw e});
+const load=async u=>{if(cache[u])return cache[u];const [k,a,n]=M[u],s=await sheet(k),q=s.sampleRate/RATE[k],i=Math.round(a*q),m=Math.floor(n*q),b=ctx().createBuffer(s.numberOfChannels,m,s.sampleRate);for(let c=0;c<s.numberOfChannels;c++)b.copyToChannel(s.getChannelData(c).subarray(i,i+m),c);return cache[u]=b};
+const pick=p=>{const n=by[p].n;if(!n)return p;let k;do k=1+Math.floor(Math.random()*n);while(k===last[p]&&n>1);last[p]=k;return p+'_'+String(k).padStart(2,'0')};
+const all=p=>by[p].n?Array.from({length:by[p].n},(_,i)=>load(p+'_'+String(i+1).padStart(2,'0'))):[load(p)];
+async function play(p,o={}){const c=ctx(),b=await load(pick(p)),s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter();
+ s.buffer=b;s.loop=!!o.loop;s.playbackRate.value=o.rate??1;f.type='lowpass';f.frequency.value=o.cut??20000;g.gain.value=o.gain??1;s.connect(f).connect(g);let q;if(o.back){q=new PannerNode(c,{panningModel:'HRTF',distanceModel:'linear',rolloffFactor:0});seat(q);g.connect(q).connect(out)}else g.connect(out);s.start(Math.max(c.currentTime,o.at??0));return{s,g,f,q,stop(){g.gain.setTargetAtTime(0,c.currentTime,.05);s.stop(c.currentTime+.3)}}}
+const seat=q=>{const a=Math.sin(ctx().currentTime*.55)*1.25;q.positionX.value=Math.sin(a)*2;q.positionZ.value=Math.cos(a)*2;q.positionY.value=0};
+const fall=(d,max)=>d>=max?0:Math.min(1,Math.pow(1-Math.log(Math.max(d,1.5)/1.5)/Math.log(max/1.5),1.3)),dull=d=>Math.max(900,16000*Math.exp(-d/16));
+const d=()=>+$('dist').value;
+function draw(){const m=d();$('dout').textContent=m+' m';$('aout').textContent=$('air').value+'%';$('hunter').setAttribute('transform',`translate(${812-m*14.5} 352)`);$('ground').setAttribute('fill',col[$('surf').value])}
+const on={me:false,them:false},tm={},br={};
+const vary=()=>.96+Math.random()*.08,step=k=>`Footsteps/${$('surf').value}/Step_${$('surf').value}_${k==='Soft'?'Run':k}`;
+let mine='Walk';const beat={Walk:520,Run:280,Quiet:780,Soft:280},reach={Run:40,Walk:25,Soft:20,Quiet:12},cloth={Walk:.35,Run:.6,Quiet:.2},airs={Walk:'Breath/Runner_Walk_Loop',Run:'Breath/Runner_Run_Loop',Quiet:'Breath/Runner_Crouch_Loop'};
+const go={me(){play(step(mine),{gain:.8,rate:vary()});play('Movement/Cloth_Run',{gain:cloth[mine],rate:mine==='Run'?1:.8});return beat[mine]},
+ them(){const h=$('his').value,m=d(),r=fall(m,reach[h]);if(r)play(step(h),{gain:r,cut:dull(m),rate:vary()*.95,back:1});if(br.them)seat(br.them.q);return beat[h]*.95}};
+const tick=w=>{if(on[w])tm[w]=setTimeout(tick,go[w](),w)};
+function mix(){if(!ac)return;const t=ac.currentTime,m=d(),q=$('his').value==='Quiet';if(br.them){br.them.g.gain.setTargetAtTime(fall(m,q?8:18)*.8,t,.1);br.them.f.frequency.setTargetAtTime(dull(m),t,.1)}if(br.me)br.me.g.gain.setTargetAtTime(.8*$('air').value/100,t,.2)}
+const label=()=>{$('them').textContent='Someone moving: '+(on.them?'on':'off');$('them').setAttribute('aria-pressed',on.them);for(const b of $('you').querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',on.me&&mine===b.dataset.m)};
+const halt=w=>{on[w]=false;clearTimeout(tm[w]);br[w]?.stop();delete br[w];label()};
+let turn=0;
+async function start(w){on[w]=true;label();const n=w==='me'?++turn:0,old=()=>!on[w]||(w==='me'&&n!==turn);
+ try{const b=await play(w==='me'?airs[mine]:'Breath/Hunter_Ragged_Loop',{loop:1,gain:0,back:w==='them'});await load(step(w==='me'?mine:$('his').value)+'_01');if(old()||br[w]){b.stop();return}br[w]=b;mix();tick(w)}catch{if(!old())halt(w)}}
+$('you').onclick=e=>{const m=e.target.dataset.m;if(!m)return;const same=on.me&&mine===m;halt('me');if(same)return;mine=m;start('me')};
+$('them').onclick=()=>on.them?halt('them'):start('them');
+const save=()=>ls.set('snd3-set',Object.fromEntries(['dist','surf','his','air'].map(i=>[i,$(i).value])));
+for(const i of ['dist','surf','his','air'])$(i).addEventListener('input',()=>{draw();mix();save()});
+const nice=p=>p.split('/').pop().replace(/^Step_/,'').replace(/_Loop$/,'').replace(/^Ghost_/,'Rogue: ').replaceAll('_',' ');
+$('list').innerHTML=[...new Set(S.map(s=>s.g))].map(g=>`<h2>${g}</h2><div class="cols">${S.filter(s=>s.g===g).map(s=>`<div class="item"><button class="play" data-p="${s.p}" aria-pressed="false">${nice(s.p)}</button><span>${s.d}${s.n>1?` (${s.n} versions)`:s.l?' (loops, press again to stop)':''}</span></div>`).join('')}</div>`).join('');
+const live={};
+$('list').onclick=async e=>{const b=e.target,p=b.dataset.p;
+ if(p){if(live[p]){live[p].stop();delete live[p];b.setAttribute('aria-pressed',false);return}
+  if(!by[p].l){play(p);return}b.setAttribute('aria-pressed',true);try{live[p]=await play(p,{loop:1,gain:p.startsWith('Amb')?1.6:1})}catch{b.setAttribute('aria-pressed',false)}}};
+const st=ls.get('snd3-set',{});for(const k in st)if($(k))$(k).value=st[k];draw();
+}</script></body></html>

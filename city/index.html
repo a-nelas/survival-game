@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>The city, Survival Game</title>
+<meta name="description" content="Map of a dark medieval city for a game of tag. Pick a spot, drop in and run.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Pirata One";src:url(../fonts/PirataOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"IM Fell English";src:url(../fonts/IMFellEnglish-Regular.ttf);font-display:swap}
+:root{color-scheme:dark;--bg:#0b0908;--ink:#e6dac3;--dim:#b3ae9e;--red:#ff5a45;--plan:#cfc4a6;--line:#3b3a33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Pirata One","Old English Text MT",serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:34px}
+p{margin:.5em 0;max-width:66ch}
+main{max-width:1240px;margin:auto;padding:22px 20px 56px}
+header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:14px}
+header p{margin:4px 0 0;color:var(--dim)}
+a{color:var(--ink);text-underline-offset:.2em}.back a{display:inline-block;padding:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{font:400 18px "IM Fell English",Georgia,serif;color:var(--ink);background:#2c2f2d;border:0;border-radius:3px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--plan);color:#1c1e1d}
+button:focus-visible,#map:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.go{background:var(--red);color:#1c0a08}
+#map{display:block;width:100%;aspect-ratio:4/3;background:#2a2c2b;cursor:crosshair}
+#hint{min-height:1.5em;color:var(--dim);margin:8px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px;margin-top:44px}
+.row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:5px 0}
+.row i{display:block;height:14px;background:var(--plan)}.row b{text-align:right;font-variant-numeric:tabular-nums}
+.row.x i{background:var(--red)}
+small{font-size:14px;color:var(--dim);display:block;max-width:66ch}
+#walk{position:fixed;inset:0;background:#0b0d0e;display:none;z-index:5;touch-action:none}
+#walk canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;pointer-events:none}
+#hud button{pointer-events:auto;background:#1c1e1dcc}
+#keys{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1c1e1df2;padding:22px 26px;width:min(92vw,440px);border-radius:3px}
+#keys dl{display:grid;grid-template-columns:9em 1fr;gap:4px 12px;margin:12px 0 16px}#keys dt{font-weight:600}#keys dd{margin:0;color:var(--dim)}
+#pad{position:absolute;right:16px;bottom:22px;display:none;gap:10px}#pad button{min-width:72px;min-height:60px}
+@media(pointer:coarse){#pad{display:flex}}
+</style></head><body><main>
+<header><div><p class="back"><a href="../">Survival Game</a></p><h1>The city</h1><p>400 by 300 metres, drawn to scale. Click anywhere on the plan to drop in and run.</p></div>
+<div class="bar" id="layers" role="group" aria-label="Map layer"><button data-l="roof">From above</button><button data-l="0" aria-pressed="true">Street</button><button data-l="1">Upstairs</button><button data-l="u">Underground</button></div></header>
+<canvas id="map" tabindex="0" aria-label="Plan of the city arena. Press Enter to drop into the market square."></canvas>
+<p id="hint">Loading the city…</p>
+<div class="bar"><button class="go" id="drop">Drop into the market square</button></div>
+<div class="two">
+<section><h2>What is in it</h2>
+<p><b>Old Town</b> stands 3.6 metres higher and is reached by stair streets. <b>The grove</b> has a 6 metre hill to slide down, graves, a hedge maze and four ways into the caves.</p>
+<p><b>The market square</b> has a gallows and an open well, between the cathedral and the abbey, with catacombs below. <b>The merchant quarter</b> has tall houses joined by raised walkways. <b>The castle</b> has a keep and barracks with roofs you can run on. <b>The timber yard</b> has a granary, a tithe barn and a maze of stacked wood.</p>
+<p>A dry moat 6 metres deep splits the city from north to south. Tunnels link the caves, catacombs, abbey, granary and moat.</p>
+<p>Lanes are about 3 metres wide and bend every few steps. They are packed with carts, crates, low walls and houses built over the street, so the view averages about 8 metres.</p>
+<p>Torches are spread unevenly, and some lanes, rooms and most caves are close to black. Fires on the cathedral spires and the clock tower help you find your way.</p>
+<p><b style="color:var(--red)">Red walls</b> are the ones the Berserk can break. There are <span id="nw">112</span>, each 2 metres wide.</p></section>
+<section><h2>How far it is</h2>
+<p>Seconds of running, by the shortest route:</p><div id="times"></div>
+<p>Rounds are planned for 8 players with every district open.</p>
+<small>This is an early, plain version of the city. In the game it has real stone, wood and moving flames.</small></section>
+</div></main>
+<div id="walk"><canvas id="gl"></canvas>
+<div id="hud"><button id="back">Map (M)</button><button id="light">Day (N)</button></div>
+<div id="keys"><h2>Run the city</h2><dl><dt>W A S D, mouse</dt><dd>Run and look</dd><dt>Space</dt><dd>Jump, hurdle a low obstacle or climb a ledge up to 2.5 metres</dd><dt>C</dt><dd>Slide</dd><dt>Shift</dt><dd>Walk quietly</dd><dt>Click</dt><dd>Break a red wall</dd><dt>F</dt><dd>Light or put out your lantern</dd><dt>R</dt><dd>Hunter’s red lantern</dd><dt>N</dt><dd>Night or day</dd><dt>M</dt><dd>Back to the map</dd></dl><button class="go" id="start">Start running</button></div>
+<div id="pad"><button id="tb">Break</button><button id="tj">Jump</button></div></div>
+<script type="module">
+import * as T from '../vendor/three.module.min.js';
+const $=i=>document.getElementById(i), hint=$('hint');
+const TIMES=[['Square to Old Town',31],['Square to timber yard',31],['Square to castle',18],['Old Town to timber yard',62],['Farthest two points',79]];
+const bars=(el,rows,max,unit)=>{el.innerHTML=rows.map(([n,v,x])=>`<div class="row${x?' x':''}"><span>${n}</span><i style="width:${v/max*100}%"></i><b>${v}${unit}</b></div>`).join('')};
+bars($('times'),TIMES,80,' s');
+const city=await (await fetch('city.json')).json();
+const {boxes,ramps,mats,buildings,zones,under,open,cell}=city, [W,H]=city.size, id=n=>mats.indexOf(n), nocol=new Set(city.nocol);
+const local=(x,y)=>y<-90&&x<-70?3.6:(x>-32&&x<20&&y<-86?2.4:0);
+
+// ---------- plan ----------
+const map=$('map'), g=map.getContext('2d'); let layer='0', me=null;
+const flat={road:'#8b8d88',paving:'#b9b6ab',grass:'#87936f',water:'#6f8f9c',foliage:'#5f7048',trunk:'#5b6b41',ground:'#a9a79e',roof:'#dedbd0',floor:'#c8c4b8',facade:'#4a3527',inner:'#5c5e5b',low:'#7b7466',prop:'#4f4a42',weak:'#e02b1d',stone:'#33332f',tile:'#6b4a3a',metro:'#8d9aa0',cave:'#a08c73',canal:'#98a09b',perimeter:'#111',stairs:'#f2efe4'};
+function draw(){
+  const w=map.clientWidth,r=Math.min(devicePixelRatio||1,2); map.width=w*r; map.height=w*.75*r; const s=w*r/(2*W);
+  g.setTransform(s,0,0,s,W*s,H*s); g.fillStyle='#2a2c2b'; g.fillRect(-W,-H,2*W,2*H);
+  const R=(b,c)=>{g.fillStyle=c;g.fillRect(b[0],b[1],b[3]-b[0],b[4]-b[1])};
+  const U=layer==='u', lv=layer==='1'?4:0, grow=(b,k)=>{const q=b.slice();if(q[3]-q[0]<k){const m=(q[0]+q[3])/2;q[0]=m-k/2;q[3]=m+k/2}if(q[4]-q[1]<k){const m=(q[1]+q[4])/2;q[1]=m-k/2;q[4]=m+k/2}return q};
+  if(U){
+    under.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='0')R([-W+i*cell,-H+j*cell,0,-W+(i+1)*cell+.1,-H+(j+1)*cell+.1],[,'#b39c7e','#a3b1b7','#a9b0aa'][+c])}));
+    for(const b of boxes){if(b[2]>=-6&&b[5]<=-.6&&b[5]>-5.6&&b[2]<-5&&(b[3]-b[0])*(b[4]-b[1])<120)R(grow(b,.7),'#4a463f')}
+  }else if(layer==='roof'){
+    for(const b of [...boxes].sort((p,q)=>p[5]-q[5])){const m=mats[b[6]];if(m==='skyline'||b[5]<-.1)continue;R(b,m==='facade'||m==='stone'?'#8f8c83':m==='floor'?'#cfcabd':flat[m])}
+    open.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='1')R([-W+i*cell,-H+j*cell,0,-W+(i+1)*cell+.1,-H+(j+1)*cell+.1],'#3c4542')}));
+    for(const q of city.gables){if(q[6]===3)continue;const[a,b,c,d]=q,mx=(a+c)/2,my=(b+d)/2,L=['#8a5f49','#6d4736','#7d5441','#5f3e2f'],F=q[6]===0?[[a,b,c,b,c,my,a,my],[a,my,c,my,c,d,a,d]]:q[6]===1?[[a,b,mx,b,mx,d,a,d],[mx,b,c,b,c,d,mx,d]]:[[a,b,c,b,mx,my],[c,b,c,d,mx,my],[a,d,c,d,mx,my],[a,b,a,d,mx,my]];
+      F.forEach((f,i)=>{g.fillStyle=L[i];g.beginPath();for(let k=0;k<f.length;k+=2)g.lineTo(f[k],f[k+1]);g.fill()})}
+  }else{
+    for(const b of boxes)if(nocol.has(b[6])&&mats[b[6]]!=='skyline'&&mats[b[6]]!=='foliage'||mats[b[6]]==='ground')if(b[5]>-.1)R(b,flat[mats[b[6]]]);
+    open.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='1')R([-W+i*cell,-H+j*cell,0,-W+(i+1)*cell+.1,-H+(j+1)*cell+.1],'#4c5653')}));
+    if(!lv)for(const b of buildings)R([b.r[0],b.r[1],0,b.r[2],b.r[3]],'#dedbd0');
+    else{for(const b of buildings)R([b.r[0],b.r[1],0,b.r[2],b.r[3]],b.floors>1?'#6b6d68':'#dedbd0');for(const b of boxes)if(mats[b[6]]==='floor'&&Math.abs(b[5]-local(b[0]+.5,b[1]+.5)-4)<.1)R(b,'#dedbd0')}
+    for(const b of boxes){const m=mats[b[6]];if(nocol.has(b[6])||m==='ground'||m==='floor'||m==='roof')continue;const z=local((b[0]+b[3])/2,(b[1]+b[4])/2)+lv;
+      if(b[2]<z+1.2&&b[5]>z+.35&&!(b[2]>z+.6))R(grow(b,m==='weak'?1.1:m==='facade'||m==='stone'?.8:.5),flat[m])}
+  }
+  for(const q of ramps){if(layer==='roof'&&buildings.some(b=>q[0]>=b.r[0]&&q[2]<=b.r[2]&&q[1]>=b.r[1]&&q[3]<=b.r[3]))continue;const base=local((q[0]+q[2])/2,(q[1]+q[3])/2)+lv;if(U?q[4]>-5:layer!=='roof'&&(q[4]>base+1||q[5]<base-3.7||(lv&&q[4]<base-.5)))continue;
+    R([q[0],q[1],0,q[2],q[3]],'#f2efe4');g.fillStyle='#8a867b';const n=Math.round(q[6]<2?q[2]-q[0]:q[3]-q[1]);for(let k=1;k<n;k++)q[6]<2?g.fillRect(q[0]+(q[2]-q[0])*k/n,q[1],.25,q[3]-q[1]):g.fillRect(q[0],q[1]+(q[3]-q[1])*k/n,q[2]-q[0],.25)}
+  // names
+  const px=k=>k*r/s; g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  const tag=(t,x,y,k,c='#fff')=>{g.font=`400 ${px(k+2)}px "IM Fell English",Georgia,serif`;g.lineWidth=px(3.5);g.strokeStyle='#1c1e1de6';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
+  if(U)for(const [t,x,y] of [['Caves',-128,64],['Catacombs',-5,8],['Sewer',-36,117],['Moat',60,-30],['Merchant tunnel',80,-108],['Granary tunnel',107,30],['Abbey tunnel',12,70]])tag(t,x,y,w>700?14:11);
+  else if(w>880)for(const b of buildings){const x=(b.r[0]+b.r[2])/2,y=(b.r[1]+b.r[3])/2,n=b.name.split(' ');b.r[2]-b.r[0]<24&&n.length>1?n.forEach((q,i)=>tag(q,x,y+px(13)*(i-(n.length-1)/2),12)):tag(b.name,x,y,12)}
+  else for(const z of zones)tag(z.name,(z.r[0]+z.r[2])/2,(z.r[1]+z.r[3])/2,13);
+  if(me){g.fillStyle='#ff5a4a';g.beginPath();g.arc(me[0],me[1],px(6),0,7);g.fill()}
+}
+new ResizeObserver(draw).observe(map); document.fonts?.ready.then(draw);
+$('nw').textContent=boxes.filter(b=>mats[b[6]]==='weak').length;
+hint.textContent='The red pieces are walls that can be broken.';
+$('layers').onclick=e=>{const l=e.target.dataset.l;if(!l)return;layer=l;for(const b of $('layers').children)b.setAttribute('aria-pressed',b===e.target);draw()};
+const at=e=>{const r=map.getBoundingClientRect();return[(e.clientX-r.left)/r.width*2*W-W,(e.clientY-r.top)/r.height*2*H-H]};
+const nameAt=(x,y,z)=>{if(z<-1){const c=under[Math.floor((y+H)/cell)]?.[Math.floor((x+W)/cell)];return c==='1'?'Caves':c==='3'?'Dry moat':'Catacombs and tunnels'}const b=buildings.find(b=>x>b.r[0]&&x<b.r[2]&&y>b.r[1]&&y<b.r[3]);return b?b.name:zones.find(q=>x>=q.r[0]&&x<q.r[2]&&y>=q.r[1]&&y<q.r[3])?.name||''};
+map.onpointermove=e=>{const[x,y]=at(e);hint.textContent=nameAt(x,y,layer==='u'?-6:0)+'. Click to drop in here.'};
+
+// ---------- collision ----------
+const C=4,NX=2*W/C,NY=2*H/C,hash=Array.from({length:NX*NY},()=>[]),dead=new Set();
+const reg=(o,x0,y0,x1,y1)=>{for(let j=Math.max(0,Math.floor((y0-.4+H)/C));j<=Math.min(NY-1,Math.floor((y1+.4+H)/C));j++)for(let i=Math.max(0,Math.floor((x0-.4+W)/C));i<=Math.min(NX-1,Math.floor((x1+.4+W)/C));i++)hash[j*NX+i].push(o)};
+const solid=[];boxes.forEach((b,i)=>{if(!nocol.has(b[6])){const o={b,i};solid.push(o);reg(o,b[0],b[1],b[3],b[4])}});
+ramps.forEach(r=>reg({r},r[0],r[1],r[2],r[3]));
+const near=(x,y)=>hash[Math.min(NY-1,Math.max(0,Math.floor((y+H)/C)))*NX+Math.min(NX-1,Math.max(0,Math.floor((x+W)/C)))];
+const rz=(r,x,y)=>{const[a,b,c,d,z0,z1,k]=r,t=k===0?(x-a)/(c-a):k===1?(c-x)/(c-a):k===2?(y-b)/(d-b):(d-y)/(d-b);return z0+(z1-z0)*Math.min(1,Math.max(0,t))};
+const RAD=.34;
+function blocked(x,y,z,h,step=.45){for(const o of near(x,y)){if(o.r){const r=o.r;if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]){const t=rz(r,x,y);if(t>z+step+.1&&r[4]<z+h)return o}continue}
+  if(dead.has(o.i))continue;const b=o.b;if(b[5]>z+step&&b[2]<z+h&&x>b[0]-RAD&&x<b[3]+RAD&&y>b[1]-RAD&&y<b[4]+RAD)return o}return null}
+function floorAt(x,y,z){let f=-99;for(const o of near(x,y)){if(o.r){const r=o.r;if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3]){const t=rz(r,x,y);if(t<=z&&t>f)f=t}continue}
+  if(dead.has(o.i))continue;const b=o.b;if(b[5]<=z&&b[5]>f&&x>b[0]-.2&&x<b[3]+.2&&y>b[1]-.2&&y<b[4]+.2)f=b[5]}return f}
+
+// ---------- scene ----------
+let three=null; const eyeStand=1.58;
+function build(){
+  const ren=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});ren.setPixelRatio(Math.min(devicePixelRatio||1,1.5));ren.shadowMap.enabled=true;ren.shadowMap.autoUpdate=false;ren.toneMapping=T.ACESFilmicToneMapping;
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.06,700);cam.rotation.order='YXZ';sc.fog=new T.FogExp2(0,0);
+  const hemi=new T.HemisphereLight(0xffffff,0x555555,1),sun=new T.DirectionalLight(0xffffff,1);sun.position.set(-130,190,-90);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-260,right:260,top:230,bottom:-230,near:1,far:520});sun.shadow.mapSize.set(4096,4096);sun.shadow.normalBias=.15;sc.add(hemi,sun);
+  const col={road:0x5a5247,paving:0x77705f,grass:0x4c5236,ground:0x6a6458,facade:0xa3937a,inner:0x8f8068,floor:0x6e573f,roof:0x66645d,stairs:0x8f8875,cave:0x6d5d4a,metro:0x7d7868,foliage:0x3b3f2b,trunk:0x4b4a33,prop:0x5f4a36,low:0x8a6c45,perimeter:0x56544e,skyline:0x23241f,water:0x2d4040,canal:0x6d6a5f,weak:0xb0503a,stone:0x7f7b70,tile:0x5a3a2e};
+  const grid=m=>{m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;varying vec3 vN2;').replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wq=vec4(position,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvW=(modelMatrix*wq).xyz;vN2=normal;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;varying vec3 vN2;').replace('#include <color_fragment>',`#include <color_fragment>
+    vec2 uvg=abs(vN2.y)>.5?vW.xz:(abs(vN2.x)>.5?vW.zy:vW.xy);vec2 q=abs(fract(uvg/2.-.5)-.5)*2.;float ln=1.-smoothstep(0.,1.5,min(q.x/fwidth(uvg.x),q.y/fwidth(uvg.y)));
+    float n=fract(sin(dot(floor(uvg*2.),vec2(12.99,78.2)))*43758.5);diffuseColor.rgb*=(.92+.12*n)*(1.-.28*ln);`)};return m};
+  const cube=new T.BoxGeometry(1,1,1),by={},M4=new T.Matrix4(),weakIx={};
+  const list=boxes.map((b,i)=>[...b,i]);
+  for(const r of ramps){const n=r[8],k=r[6];if(n<2)continue;for(let s=0;s<n;s++){const f=k%2?n-1-s:s,z=r[4]+(r[5]-r[4])*(f+.55)/n,a=k<2?[r[0]+(r[2]-r[0])*s/n,r[1],r[0]+(r[2]-r[0])*(s+1)/n,r[3]]:[r[0],r[1]+(r[3]-r[1])*s/n,r[2],r[1]+(r[3]-r[1])*(s+1)/n];list.push([a[0],a[1],r[4],a[2],a[3],z,r[7],-1])}}
+  for(const b of list)(by[b[6]]??=[]).push(b);
+  for(const k in by){const n=mats[k],im=new T.InstancedMesh(cube,grid(new T.MeshLambertMaterial({color:col[n]})),by[k].length);by[k].forEach((b,i)=>{M4.makeScale(b[3]-b[0],b[5]-b[2],b[4]-b[1]).setPosition((b[0]+b[3])/2,(b[2]+b[5])/2,(b[1]+b[4])/2);im.setMatrixAt(i,M4);if(n==='weak')weakIx[b[7]]=[im,i]});im.castShadow=n!=='skyline'&&n!=='road';im.receiveShadow=n!=='skyline';im.frustumCulled=false;sc.add(im)}
+  for(const r of ramps)if(r[8]<2){const[a,b,c,d,z0,z1,k]=r,p=[[a,b],[c,b],[c,d],[a,d]].map(([x,y])=>[x,rz(r,x,y),y]),q=p.map(v=>[v[0],z0,v[2]]),f=[[p[0],p[2],p[1]],[p[0],p[3],p[2]]];for(let i=0;i<4;i++){const j=(i+1)%4;f.push([p[i],p[j],q[i]],[p[j],q[j],q[i]])}const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(f.flat(2),3));ge.computeVertexNormals();const me=new T.Mesh(ge,new T.MeshLambertMaterial({color:col[mats[r[7]]],side:T.DoubleSide}));me.receiveShadow=true;sc.add(me)}
+  {const roof=[],tree=[];for(const q of city.gables){const[a,b,c,d,z,h,k]=q,mx=(a+c)/2,my=(b+d)/2,t=z+h,A=[a,z,b],B=[c,z,b],Cc=[c,z,d],E=[a,z,d],o=k===3?tree:roof;
+    if(k===0){const p=[a,t,my],q2=[c,t,my];o.push(A,p,B,B,p,q2,Cc,q2,E,E,q2,p,A,E,p,B,q2,Cc)}else if(k===1){const p=[mx,t,b],q2=[mx,t,d];o.push(A,E,p,E,q2,p,B,p,Cc,Cc,p,q2,A,p,B,E,Cc,q2)}else{const p=[mx,t,my];o.push(A,p,B,B,p,Cc,Cc,p,E,E,p,A)}}
+  for(const[v,c]of[[roof,col.tile],[tree,0x1a1c17]]){const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(v.flat(),3));ge.computeVertexNormals();const me=new T.Mesh(ge,grid(new T.MeshLambertMaterial({color:c,side:T.DoubleSide})));me.castShadow=c===col.tile;me.receiveShadow=true;sc.add(me)}}
+  // lamps: over stairs, tunnels and street corners; the nearest ones are lit
+  const lamps=city.lamps.map(l=>[l[0],l[2],l[1]]);
+  {const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(lamps.flat(),3));sc.add(new T.Points(ge,new T.PointsMaterial({color:0xffb050,size:.34,sizeAttenuation:true,fog:true})))}
+  const pts=Array.from({length:10},()=>{const l=new T.PointLight(0xffb27a,0,20,1.4);sc.add(l);return l});
+  const torch=new T.PointLight(0xff2a16,0,22,1.3);sc.add(torch);
+  return{ren,sc,cam,hemi,sun,lamps,pts,torch,weakIx};
+}
+let night=true,lamp=false,redLight=false;
+function mood(){const t=three,c=night?0x080b0d:0x8f958f;t.sc.background=new T.Color(c);t.sc.fog.color.set(c);t.sc.fog.density=night?.022:.0035;t.hemi.intensity=night?.5:1.5;t.hemi.color.set(night?0x8ba0b5:0xe9eef0);t.sun.intensity=night?.8:1.9;t.sun.color.set(night?0x9db4cc:0xfff2df);t.ren.toneMappingExposure=night?1.25:1;t.ren.shadowMap.needsUpdate=true;$('light').textContent=night?'Day (N)':'Night (N)'}
+
+// ---------- player ----------
+const P={x:0,y:0,z:0,vx:0,vy:0,vz:0,yaw:0,pitch:0,on:false,vault:null,slide:false,eye:eyeStand},key={};let running=false,last=0,mx=0,my=0,wantJump=0,touch=null;
+function spawn(x,y,z){for(let r=0;r<14;r+=.5)for(let a=0;a<6.28;a+=.5){const u=x+r*Math.cos(a),v=y+r*Math.sin(a);if(Math.abs(u)>W-1||Math.abs(v)>H-1)continue;const f=floorAt(u,v,z+1.2);if(f>z-1.5&&!blocked(u,v,f,1.76,.1)){Object.assign(P,{x:u,y:v,z:f,vx:0,vy:0,vz:0,vault:null});return}}}
+function step(dt){
+  let fx=(key.KeyD||key.ArrowRight?1:0)-(key.KeyA||key.ArrowLeft?1:0)+mx,fy=(key.KeyW||key.ArrowUp?1:0)-(key.KeyS||key.ArrowDown?1:0)+my,n=Math.hypot(fx,fy);if(n>1){fx/=n;fy/=n}
+  const s=Math.sin(P.yaw),c=Math.cos(P.yaw),ax=-s*fy+c*fx,ay=-c*fy-s*fx;let sp=Math.hypot(P.vx,P.vy);
+  if(P.vault!=null){P.z+=P.vs*dt;const nx=P.x+P.vx*dt,ny=P.y+P.vy*dt;if(!blocked(nx,ny,P.z,1.7,0)){P.x=nx;P.y=ny}if(P.z>=P.vault+.12){P.vault=null;P.vz=1.2}return}
+  const wantSlide=!!key.KeyC;if(wantSlide&&!P.slide&&P.on&&sp>3.5)P.slide=true;if(!wantSlide&&P.slide&&!blocked(P.x,P.y,P.z,1.76))P.slide=false;const h=P.slide?1:1.76;
+  if(P.on&&P.slide){const e=.3,gx=(floorAt(P.x-e,P.y,P.z+.5)-floorAt(P.x+e,P.y,P.z+.5))/(2*e),gy=(floorAt(P.x,P.y-e,P.z+.5)-floorAt(P.x,P.y+e,P.z+.5))/(2*e);const k=Math.max(0,sp-3.5*dt)/(sp||1);P.vx=P.vx*k+ax*4*dt;P.vy=P.vy*k+ay*4*dt;if(Math.abs(gx)<1&&Math.abs(gy)<1){P.vx+=gx*22*dt;P.vy+=gy*22*dt}sp=Math.hypot(P.vx,P.vy);if(sp>14){P.vx*=14/sp;P.vy*=14/sp}}
+  else{const m=key.ShiftLeft?3:8,acc=(P.on?50:20)*dt,tx=ax*m,ty=ay*m;const dx=tx-P.vx,dy=ty-P.vy,d=Math.hypot(dx,dy);if((n>0||P.on)&&d>0){const k=Math.min(1,acc/d);P.vx+=dx*k;P.vy+=dy*k}}
+  if(wantJump>0&&P.on){wantJump=0;sp=Math.hypot(P.vx,P.vy);const ux=sp>1?P.vx/sp:-s,uy=sp>1?P.vy/sp:-c,reach=Math.max(1.2,sp*.25)+RAD;let v=null;for(let d=.3;d<=reach;d+=.15){const o=blocked(P.x+ux*d,P.y+uy*d,P.z,1.7);if(o){if(o.b&&o.b[5]-P.z<=2.5&&!blocked(P.x+ux*d,P.y+uy*d,o.b[5],1.6,.05))v=o.b[5];break}}
+    if(v!=null){P.vault=v;const hi=v-P.z>1.32;P.vs=hi?3.6:6.5;sp=hi?3:Math.max(5,sp);P.vx=ux*sp;P.vy=uy*sp;P.on=false;return}P.vz=5;P.on=false}
+  const nx=P.x+P.vx*dt;if(!blocked(nx,P.y,P.z,h))P.x=nx;else P.vx=0;const ny=P.y+P.vy*dt;if(!blocked(P.x,ny,P.z,h))P.y=ny;else P.vy=0;
+  P.vz-=11.77*dt;const nz=P.z+P.vz*dt;if(P.vz>0&&blocked(P.x,P.y,nz,h,.5))P.vz=0;else{const f=floorAt(P.x,P.y,P.z+.46);if(nz<=f||(P.on&&P.z-f<.4)){P.z=f;P.vz=0;P.on=true}else{P.z=nz;P.on=false}}
+  if(P.z<-20)spawn(-20,10,0);
+}
+function hit(){const s=-Math.sin(P.yaw),c=-Math.cos(P.yaw);for(let d=.3;d<2.6;d+=.15)for(const o of near(P.x+s*d,P.y+c*d)){if(!o.b||mats[o.b[6]]!=='weak'||dead.has(o.i))continue;const b=o.b,x=P.x+s*d,y=P.y+c*d;if(x>b[0]-.3&&x<b[3]+.3&&y>b[1]-.3&&y<b[4]+.3&&P.z+1>b[2]&&P.z+1<b[5]){dead.add(o.i);const[im,i]=three.weakIx[o.i];im.setMatrixAt(i,new T.Matrix4().makeScale(0,0,0));im.instanceMatrix.needsUpdate=true;three.ren.shadowMap.needsUpdate=true;return}}}
+function frame(dt){
+  const k=Math.ceil(dt/.012);for(let i=0;i<k;i++)step(dt/k);wantJump-=dt;P.eye+=((P.slide?.82:eyeStand)-P.eye)*Math.min(1,dt*14);
+  const{ren,sc,cam,lamps,pts,torch}=three,w=$('walk').clientWidth,h=$('walk').clientHeight;if(ren.w!==w||ren.h!==h){ren.w=w;ren.h=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=2*Math.atan(Math.tan(105*Math.PI/360)/Math.max(cam.aspect,1.2))*180/Math.PI;cam.updateProjectionMatrix()}
+  cam.position.set(P.x,P.z+P.eye,P.y);cam.rotation.set(P.pitch,P.yaw,0);
+  const inside=P.z<-1||buildings.some(b=>P.x>b.r[0]&&P.x<b.r[2]&&P.y>b.r[1]&&P.y<b.r[3]);
+  const best=[];for(const l of lamps){const d=(l[0]-P.x)**2+(l[2]-P.y)**2+4*(l[1]-P.z-2)**2;if(d<1600){best.push([d,l])}}best.sort((a,b)=>a[0]-b[0]);pts.forEach((p,i)=>{const b=best[i];if(b&&b[0]<900){p.position.set(...b[1]);p.intensity=(night?13:inside?15:0)*Math.max(0,1-b[0]/1600)}else p.intensity=0});
+  torch.intensity=lamp?26:0;torch.position.copy(cam.position);torch.position.y-=.5;
+  ren.render(sc,cam);
+}
+function loop(t){if(!running)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;frame(dt);requestAnimationFrame(loop)}
+function enter(x,y,z,go){hint.textContent='Building the streets…';setTimeout(()=>{try{three??=build()}catch(e){hint.textContent='This browser could not start 3D graphics, so only the plan works here.';return}mood();spawn(x,y,z);$('walk').style.display='block';$('keys').style.display='block';hint.textContent='';frame(.001);$('start').focus();if(go)start()},30)}
+const lock=()=>{try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
+function start(){$('keys').style.display='none';lock();if(!running){running=true;last=performance.now();requestAnimationFrame(loop)}}
+function leave(){running=false;document.exitPointerLock?.();$('walk').style.display='none';me=[P.x,P.y];draw()}
+map.onclick=e=>{const[x,y]=at(e);enter(x,y,layer==='u'?-6:local(x,y)+(layer==='1'?4:0))};
+$('drop').onclick=()=>enter(-20,14,0);map.onkeydown=e=>{if(e.key==='Enter')enter(-20,14,0)};
+$('start').onclick=start;$('back').onclick=leave;$('light').onclick=()=>{night=!night;mood()};
+let free=null;
+addEventListener('mousemove',e=>{if(!running)return;if(document.pointerLockElement||free){P.yaw-=e.movementX*.0022;P.pitch=Math.max(-1.5,Math.min(1.5,P.pitch-e.movementY*.0022))}});
+$('gl').onmousedown=()=>{if(!running)return;if(!document.pointerLockElement){lock();free=true}else hit()};addEventListener('mouseup',()=>free=null);
+addEventListener('keydown',e=>{if($('walk').style.display!=='block')return;if(e.code==='KeyM'){leave();return}if(!running)return;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!e.repeat){if(e.code==='Space')wantJump=.15;if(e.code==='KeyN'){night=!night;mood()}if(e.code==='KeyF'||e.code==='KeyR'){const red=e.code==='KeyR';lamp=!(lamp&&red===redLight);redLight=red;three.torch.color.set(red?0xff2a16:0xffc48a)}if(e.code==='KeyE')hit()}key[e.code]=true});
+addEventListener('keyup',e=>key[e.code]=false);addEventListener('blur',()=>{for(const k in key)key[k]=false});
+const gl=$('gl'),tp={};gl.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;tp[e.pointerId]={x:e.clientX,y:e.clientY,move:e.clientX<innerWidth*.45};});
+gl.addEventListener('pointermove',e=>{const q=tp[e.pointerId];if(!q)return;if(q.move){mx=Math.max(-1,Math.min(1,(e.clientX-q.x)/45));my=Math.max(-1,Math.min(1,(q.y-e.clientY)/45))}else{P.yaw-=(e.clientX-q.x)*.006;P.pitch=Math.max(-1.5,Math.min(1.5,P.pitch-(e.clientY-q.y)*.006));q.x=e.clientX;q.y=e.clientY}});
+for(const n of['pointerup','pointercancel'])gl.addEventListener(n,e=>{if(tp[e.pointerId]?.move)mx=my=0;delete tp[e.pointerId]});
+$('tj').onclick=()=>wantJump=.2;$('tb').onclick=hit;
+window.__t={P,key,step,frame,enter,hit,get three(){return three},setNight(v){night=v;mood()},jump(){wantJump=.2},stop(){running=false}};
+</script></body></html>
