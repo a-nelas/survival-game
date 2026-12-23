@@ -47,8 +47,13 @@ scene.add(lantern);
 
 const turn = new T.Group(); scene.add(turn);
 let yaw = -.35, yawTo = -.35, tilt = .06, model = null, mixer = null, acts = {}, asked = 0;
-const rest = () => near ? [-.27, WHO[who].h - .02, .5] : [innerWidth > 1040 ? -.62 : -.5, 1.15, 1.05]; // where the lantern hangs until you move it
-const aim = new T.Vector3(...rest()), hand = aim.clone(), cache = {};
+// where the lantern hangs until you move it: beside the figure, but never over the text
+const rest = () => {
+  const z = near ? .5 : 1.05, x = near ? .27 : .62, d = span(), metre = H / (2 * Math.tan(cam.fov * Math.PI / 360) * (d - z));
+  const free = wide ? W - panel.getBoundingClientRect().right : W, room = free / 2 / metre - (near ? .05 : .08);
+  return [-Math.min(x, W ? room : x), near ? WHO[who].h - .02 : 1.15, z];
+};
+const aim = new T.Vector3(-.62, 1.15, 1.05), hand = aim.clone(), cache = {};
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const fetchModel = k => cache[k] ??= loader.loadAsync(`models/${k}.glb`, e => { if (k === who && !model?.userData[k]) note.textContent = e.total ? `Loading the ${WHO[k].name}, ${Math.min(99, Math.round(e.loaded / e.total * 100))}%` : `Loading the ${WHO[k].name}`; })
@@ -133,7 +138,7 @@ if (ren) {
   canvas.addEventListener('pointerup', e => { if (drag && e.pointerType !== 'mouse' && Math.abs(e.clientX - drag.from) < 8) carry(e.clientX, e.clientY); drag = null; }); canvas.addEventListener('pointercancel', () => drag = null);
   canvas.addEventListener('pointermove', e => { if (!drag) return; yawTo += (e.clientX - drag.x) * .009; if (e.pointerType === 'mouse') tilt = Math.max(-.05, Math.min(.7, tilt + (e.clientY - drag.y) * .004)); drag.x = e.clientX; drag.y = e.clientY; });
   $('hero').addEventListener('pointermove', e => { if (!drag && e.pointerType === 'mouse') carry(e.clientX, e.clientY); });
-  new ResizeObserver(size).observe(stage); size(); dist = span();
+  new ResizeObserver(size).observe(stage); size(); dist = span(); aim.set(...rest());
   new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(stage); document.addEventListener('visibilitychange', wake);
   show(who);
 }
