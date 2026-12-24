@@ -1,18 +1,20 @@
 # Survival Game
 
-A game of tag in a dark medieval city, in development in Unreal Engine 5. Whoever is caught joins the hunt. The last one free wins.
+A game of tag in a dark medieval city for 2 to 8 players, in development in Unreal Engine 5. Whoever is caught joins the hunt. The last one free wins.
 
 **Open the page: https://a-nelas.github.io/survival-game/**
 
 | Folder | What it holds |
 |---|---|
-| `models/` | Rogue, Mage and Berserk as `.glb` files, with a standing and a running animation |
+| `models/` | Rogue, Mage and Berserk as `.glb` files with a standing and a running animation, and the alley behind them |
+| `models/masks/` | The nine masks. Their origin is the middle of the head, in metres |
 | `city/` | Interactive map of the city, with a first-person walk through it |
 | `sounds/` | Listening page and the sounds, as lossless FLAC |
+| `ink.js` | The drawn look: flat light, printed dots, pen strokes, ink lines and misprinted colours |
 | `vendor/` | three.js and the mesh decoder |
-| `fonts/` | Pirata One and IM Fell English |
+| `fonts/` | New Rocker and IM Fell English |
 
-The models are lighter copies of the ones in the game: the same shapes, with 2K instead of 4K surfaces. They use meshopt compression and WebP pictures, so a program that opens them has to support both. three.js does.
+The masked characters and the drawn look are new and not in the game yet. The models use meshopt compression, so a program that opens them has to support it. three.js does.
 
 ## Run it on your computer
 
@@ -26,8 +28,7 @@ Then open http://localhost:8000.
 
 ## Credits
 
-- Character bodies: [MakeHuman](http://www.makehumancommunity.org/) (CC0)
-- Surfaces: [Poly Haven](https://polyhaven.com/) (CC0)
+- Surfaces in the game picture: [Poly Haven](https://polyhaven.com/) (CC0)
 - Sounds: built from CC0 recordings, listed with their creators in [`sounds/credits.csv`](sounds/credits.csv)
 - [three.js](https://threejs.org/) and [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT)
 - Fonts: SIL Open Font License, texts in `fonts/`

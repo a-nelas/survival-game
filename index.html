@@ -4,38 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Survival Game</title>
-<meta name="description" content="A game of tag in a dark medieval city. See the three characters in 3D, run through the city and hear its sounds.">
-<meta name="theme-color" content="#0b0908">
+<meta name="description" content="A game of tag in a dark medieval city. Try nine masks on three characters in 3D, run through the city and hear its sounds.">
+<meta name="theme-color" content="#150a30">
 <meta property="og:title" content="Survival Game">
-<meta property="og:description" content="A game of tag in a dark medieval city. See the characters in 3D, run through the city and hear its sounds.">
+<meta property="og:description" content="A game of tag in a dark medieval city. Try nine masks on three characters in 3D, run through the city and hear its sounds.">
 <meta property="og:image" content="https://a-nelas.github.io/survival-game/img/share.jpg">
 <meta property="og:url" content="https://a-nelas.github.io/survival-game/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0908'/%3E%3Cpath d='M11 9a5 5 0 0110 0' fill='none' stroke='%23b3a48c' stroke-width='2'/%3E%3Crect x='9' y='9' width='14' height='17' rx='2' fill='%23b3a48c'/%3E%3Crect x='12' y='12' width='8' height='11' fill='%23ff4a2a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23150a30'/%3E%3Cpath d='M11 9a5 5 0 0110 0' fill='none' stroke='%23f7c62f' stroke-width='2'/%3E%3Crect x='9' y='9' width='14' height='17' rx='2' fill='%23f7c62f'/%3E%3Crect x='12' y='12' width='8' height='11' fill='%23ff2d46'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <section class="hero" id="hero">
-  <div id="stage"><img id="still" src="img/rogue.jpg" alt=""><canvas id="gl" role="img" aria-label="The Rogue in 3D, lit by a lantern"></canvas><p id="load" role="status"></p></div>
+  <div id="stage"><img id="still" src="img/rogue.jpg" alt=""><canvas id="gl" role="img" aria-label="The Rogue in 3D"></canvas><p id="load" role="status"></p></div>
   <div class="panel" id="panel">
     <h1>Survival Game</h1>
-    <p class="lede">A game of tag in a dark medieval city. Whoever is caught joins the hunt. The last one free wins.</p>
+    <p class="lede">A game of tag in a dark medieval city, for 2 to 8 players. Whoever is caught joins the hunt. The last one free wins.</p>
     <div class="menu" id="who" role="group" aria-label="Character">
       <button data-c="rogue" aria-pressed="true">Rogue</button>
       <button data-c="mage" aria-pressed="false">Mage</button>
       <button data-c="berserk" aria-pressed="false">Berserk</button>
     </div>
     <dl id="skills"></dl>
+    <div id="mask" role="group" aria-label="Mask"></div>
+    <p class="worn" aria-live="polite"><b id="mname"></b> <span id="mtext"></span></p>
     <div class="set">
-      <div role="group" aria-label="Light" id="light"><button data-v="warm" aria-pressed="true">Runner’s lantern</button><button data-v="red" aria-pressed="false">Hunter’s lantern</button><button data-v="day" aria-pressed="false">Daylight</button></div>
+      <div role="group" aria-label="Light" id="light"><button data-v="warm" aria-pressed="true">Runner’s lantern</button><button data-v="red" aria-pressed="false">Hunter’s lantern</button><button data-v="moon" aria-pressed="false">Moonlight</button></div>
       <div role="group" aria-label="Pose" id="pose"><button data-v="Stand" aria-pressed="true">Stand</button><button data-v="Run" aria-pressed="false">Run</button><button id="near" aria-pressed="false">Closer</button></div>
     </div>
-    <p class="hint"><span class="mouse">Move the mouse to carry the lantern. Drag to turn.</span><span class="touch">Tap to move the lantern. Drag sideways to turn.</span> <a id="get" href="models/rogue.glb" download>Download the 3D model</a></p>
+    <p class="hint"><span class="mouse">Move the mouse to carry the lantern. Drag to turn.</span><span class="touch">Tap to move the lantern. Drag sideways to turn.</span> Download <a id="get" href="models/rogue.glb" download>the Rogue</a> or <a id="getm" href="models/masks/fox.glb" download>the Fox mask</a>.</p>
   </div>
 </section>
 
 <main>
+  <section>
+    <h2>The new look</h2>
+    <p>Half dark ink, half printed comic. Everyone wears a mask, any character can wear any of the nine, and a mask changes only how you look.</p>
+    <div class="two">
+      <figure><img src="img/chase.jpg" width="1600" height="900" loading="lazy" alt="A Rogue in a fox mask runs through an alley, a Berserk in a devil mask close behind with a red lantern"><figcaption>The chase</figcaption></figure>
+      <figure><img src="img/hiding.jpg" width="1600" height="900" loading="lazy" alt="A masked figure crouches in the dark while a hunter with a red lantern comes down the alley"><figcaption>Hiding</figcaption></figure>
+    </div>
+    <p class="aside">These are design pictures. The look is being tried out now and is not in the game yet.</p>
+  </section>
+
+  <section class="city" id="now">
+    <div class="shot"><img src="img/game.jpg" width="1600" height="850" loading="lazy" alt="In the game: a paved square at night between timber houses, lit by a few lamps"></div>
+    <div>
+      <h2>In the game now</h2>
+      <p>The whole city at night, in stone and wood, as you see it here. All six skills work, with their sounds.</p>
+      <p>Play with 2 to 8 people, or alone against computer players on Easy, Normal or Hard.</p>
+    </div>
+  </section>
+
   <section class="city">
     <a class="shot" href="city/"><img src="img/city.jpg" width="1600" height="1200" loading="lazy" alt="The city map seen from above: roofs, crooked lanes, a moat and a grove"></a>
     <div>
@@ -62,8 +83,8 @@
   </section>
 </main>
 <footer>
-  <p>In development in Unreal Engine 5. This page shows lighter copies of the game’s models and an early, plain version of the city.</p>
-  <p>Character bodies: <a href="http://www.makehumancommunity.org/">MakeHuman</a>. Surfaces: <a href="https://polyhaven.com/">Poly Haven</a>. Sound recordings: <a href="sounds/credits.csv">full list</a>. All CC0.</p>
+  <p>In development in Unreal Engine 5. The city you can walk through on this page is an early, plain version.</p>
+  <p>Surfaces in the game picture: <a href="https://polyhaven.com/">Poly Haven</a>. Sound recordings: <a href="sounds/credits.csv">full list</a>. All CC0.</p>
   <p><a href="https://github.com/a-nelas/survival-game">Files on GitHub</a> <a href="https://a-nelas.github.io/">More projects by a&#8209;nelas</a></p>
 </footer>
 <script type="module" src="viewer.js"></script>

@@ -3,12 +3,12 @@
 <meta name="description" content="Map of a dark medieval city for a game of tag. Pick a spot, drop in and run.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Pirata One";src:url(../fonts/PirataOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"New Rocker";src:url(../fonts/NewRocker-Regular.ttf);font-display:swap}
 @font-face{font-family:"IM Fell English";src:url(../fonts/IMFellEnglish-Regular.ttf);font-display:swap}
-:root{color-scheme:dark;--bg:#0b0908;--ink:#e6dac3;--dim:#b3ae9e;--red:#ff5a45;--plan:#cfc4a6;--line:#3b3a33}
+:root{color-scheme:dark;--bg:#150a30;--ink:#f6ecdc;--dim:#c0b1dc;--red:#ff5a45;--plan:#cfc4a6;--line:#4a3180}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
-h1,h2{font-family:"Pirata One","Old English Text MT",serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2{font-family:"New Rocker","Old English Text MT",serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(38px,6vw,60px)}h2{font-size:34px}
 p{margin:.5em 0;max-width:66ch}
 main{max-width:1240px;margin:auto;padding:22px 20px 56px}
@@ -16,11 +16,11 @@ header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:
 header p{margin:4px 0 0;color:var(--dim)}
 a{color:var(--ink);text-underline-offset:.2em}.back a{display:inline-block;padding:8px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
-button{font:400 18px "IM Fell English",Georgia,serif;color:var(--ink);background:#2c2f2d;border:0;border-radius:3px;min-height:44px;padding:0 16px;cursor:pointer}
-button[aria-pressed=true]{background:var(--plan);color:#1c1e1d}
+button{font:400 18px "IM Fell English",Georgia,serif;color:var(--ink);background:#2a1556;border:0;border-radius:3px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--plan);color:#1c0b3a}
 button:focus-visible,#map:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 button.go{background:var(--red);color:#1c0a08}
-#map{display:block;width:100%;aspect-ratio:4/3;background:#2a2c2b;cursor:crosshair}
+#map{display:block;width:100%;aspect-ratio:4/3;background:#22124a;cursor:crosshair}
 #hint{min-height:1.5em;color:var(--dim);margin:8px 0 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px;margin-top:44px}
 .row{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 5.4em;gap:10px;align-items:center;padding:5px 0}
@@ -30,8 +30,8 @@ small{font-size:14px;color:var(--dim);display:block;max-width:66ch}
 #walk{position:fixed;inset:0;background:#0b0d0e;display:none;z-index:5;touch-action:none}
 #walk canvas{display:block;width:100%;height:100%}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:8px;padding:12px;align-items:center;pointer-events:none}
-#hud button{pointer-events:auto;background:#1c1e1dcc}
-#keys{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1c1e1df2;padding:22px 26px;width:min(92vw,440px);border-radius:3px}
+#hud button{pointer-events:auto;background:#1f0f42cc}
+#keys{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#1c0b3af2;padding:22px 26px;width:min(92vw,440px);border-radius:3px}
 #keys dl{display:grid;grid-template-columns:9em 1fr;gap:4px 12px;margin:12px 0 16px}#keys dt{font-weight:600}#keys dd{margin:0;color:var(--dim)}
 #pad{position:absolute;right:16px;bottom:22px;display:none;gap:10px}#pad button{min-width:72px;min-height:60px}
 @media(pointer:coarse){#pad{display:flex}}
@@ -52,7 +52,7 @@ small{font-size:14px;color:var(--dim);display:block;max-width:66ch}
 <section><h2>How far it is</h2>
 <p>Seconds of running, by the shortest route:</p><div id="times"></div>
 <p>Rounds are planned for 8 players with every district open.</p>
-<small>This is an early, plain version of the city. In the game it has real stone, wood and moving flames.</small></section>
+<small>This is an early, plain version of the city. In the game it has stone, wood and moving flames: <a href="../#now">see a picture</a>.</small></section>
 </div></main>
 <div id="walk"><canvas id="gl"></canvas>
 <div id="hud"><button id="back">Map (M)</button><button id="light">Day (N)</button></div>
@@ -73,7 +73,7 @@ const map=$('map'), g=map.getContext('2d'); let layer='0', me=null;
 const flat={road:'#8b8d88',paving:'#b9b6ab',grass:'#87936f',water:'#6f8f9c',foliage:'#5f7048',trunk:'#5b6b41',ground:'#a9a79e',roof:'#dedbd0',floor:'#c8c4b8',facade:'#4a3527',inner:'#5c5e5b',low:'#7b7466',prop:'#4f4a42',weak:'#e02b1d',stone:'#33332f',tile:'#6b4a3a',metro:'#8d9aa0',cave:'#a08c73',canal:'#98a09b',perimeter:'#111',stairs:'#f2efe4'};
 function draw(){
   const w=map.clientWidth,r=Math.min(devicePixelRatio||1,2); map.width=w*r; map.height=w*.75*r; const s=w*r/(2*W);
-  g.setTransform(s,0,0,s,W*s,H*s); g.fillStyle='#2a2c2b'; g.fillRect(-W,-H,2*W,2*H);
+  g.setTransform(s,0,0,s,W*s,H*s); g.fillStyle='#22124a'; g.fillRect(-W,-H,2*W,2*H);
   const R=(b,c)=>{g.fillStyle=c;g.fillRect(b[0],b[1],b[3]-b[0],b[4]-b[1])};
   const U=layer==='u', lv=layer==='1'?4:0, grow=(b,k)=>{const q=b.slice();if(q[3]-q[0]<k){const m=(q[0]+q[3])/2;q[0]=m-k/2;q[3]=m+k/2}if(q[4]-q[1]<k){const m=(q[1]+q[4])/2;q[1]=m-k/2;q[4]=m+k/2}return q};
   if(U){
@@ -96,7 +96,7 @@ function draw(){
     R([q[0],q[1],0,q[2],q[3]],'#f2efe4');g.fillStyle='#8a867b';const n=Math.round(q[6]<2?q[2]-q[0]:q[3]-q[1]);for(let k=1;k<n;k++)q[6]<2?g.fillRect(q[0]+(q[2]-q[0])*k/n,q[1],.25,q[3]-q[1]):g.fillRect(q[0],q[1]+(q[3]-q[1])*k/n,q[2]-q[0],.25)}
   // names
   const px=k=>k*r/s; g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
-  const tag=(t,x,y,k,c='#fff')=>{g.font=`400 ${px(k+2)}px "IM Fell English",Georgia,serif`;g.lineWidth=px(3.5);g.strokeStyle='#1c1e1de6';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
+  const tag=(t,x,y,k,c='#fff')=>{g.font=`400 ${px(k+2)}px "IM Fell English",Georgia,serif`;g.lineWidth=px(3.5);g.strokeStyle='#1c0b3ae6';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
   if(U)for(const [t,x,y] of [['Caves',-128,64],['Catacombs',-5,8],['Sewer',-36,117],['Moat',60,-30],['Merchant tunnel',80,-108],['Granary tunnel',107,30],['Abbey tunnel',12,70]])tag(t,x,y,w>700?14:11);
   else if(w>880)for(const b of buildings){const x=(b.r[0]+b.r[2])/2,y=(b.r[1]+b.r[3])/2,n=b.name.split(' ');b.r[2]-b.r[0]<24&&n.length>1?n.forEach((q,i)=>tag(q,x,y+px(13)*(i-(n.length-1)/2),12)):tag(b.name,x,y,12)}
   else for(const z of zones)tag(z.name,(z.r[0]+z.r[2])/2,(z.r[1]+z.r[3])/2,13);

@@ -3,22 +3,22 @@
 <meta name="description" content="Every sound of a dark medieval game of tag: footsteps, breathing, whispers, chases and bells.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Pirata One";src:url(../fonts/PirataOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"New Rocker";src:url(../fonts/NewRocker-Regular.ttf);font-display:swap}
 @font-face{font-family:"IM Fell English";src:url(../fonts/IMFellEnglish-Regular.ttf);font-display:swap}
-:root{color-scheme:dark;--bg:#0b0908;--up:#1f1c1a;--ink:#e6dac3;--dim:#b3a89b;--red:#ff4a36;--line:#3a3430}
+:root{color-scheme:dark;--bg:#150a30;--up:#2a1556;--ink:#f6ecdc;--dim:#c0b1dc;--red:#ff4a36;--line:#4a3180}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
-h1,h2{font-family:"Pirata One",serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2{font-family:"New Rocker",serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(34px,5vw,50px)}h2{font-size:28px;margin:36px 0 6px}
 a{color:var(--ink);text-underline-offset:.2em}.back a{display:inline-block;padding:8px 0}
 p{margin:6px 0;max-width:68ch;color:var(--dim)}
 .in{max-width:1240px;margin:auto;padding:22px max(16px,4vw)}
-#scene{display:block;width:100%;height:clamp(230px,38vw,430px);background:#0b0a0a}
+#scene{display:block;width:100%;height:clamp(230px,38vw,430px);background:#0d0620}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 button,select{font:400 18px "IM Fell English",Georgia,serif;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}
 button:hover{border-color:var(--dim)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-button[aria-pressed=true]{background:var(--ink);color:#0b0908}
+button[aria-pressed=true]{background:var(--ink);color:#150a30}
 .go{background:var(--red);border-color:var(--red);color:#1a0502}.go[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
 label{display:flex;gap:10px;align-items:center;color:var(--dim)}label.wide{flex:1 1 280px}
 input[type=range]{flex:1;accent-color:var(--red);height:44px}
@@ -32,19 +32,19 @@ output{color:var(--ink);font-weight:600;min-width:4.2em}
 <defs>
 <linearGradient id="w"><stop stop-color="#ffc27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></linearGradient>
 <linearGradient id="r"><stop stop-color="#ff4a36" stop-opacity=".8"/><stop offset="1" stop-color="#ff4a36" stop-opacity="0"/></linearGradient>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b0a0a"/><stop offset="1" stop-color="#2c2522"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d0620"/><stop offset="1" stop-color="#2f1a5e"/></linearGradient>
 <g id="man"><circle cx="8" cy="-92" r="9.5"/><path d="M-4-80Q8-84 14-76L17-44 4-40-8-44Z"/>
 <path d="M-2-74-20-58-8-46M13-72 28-60 40-68" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M2-44 24-26 18-2 28-2M4-44-6-22-30-16-34-8" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
 <path fill="url(#sky)" d="M0 0H1200V430H0z"/>
 <circle cx="1010" cy="78" r="34" fill="#d8cdb8" opacity=".8"/>
-<path fill="#1b1817" d="M0 330V210L70 160 140 210V240H250V120H262V104H274V120H290V104H302V120H318V104H330V120H342V200H430V70L462 10 494 70V200H560V150H572V136H584V150H600V136H612V150H626V230H760L800 150 840 230H930V190L965 120 1000 190V250H1200V330z"/>
-<path fill="#100e0d" d="M0 350V270L60 225 120 270V290H200L262 232 324 290H400V262H520L575 205 630 262V300H740V282H752V262H760V282H772V300H880L950 222 1020 300H1090V255L1130 210 1170 255V300H1200V350z"/>
-<path stroke="#100e0d" stroke-width="7" fill="none" d="M700 350V240L660 200M700 270 735 222M700 252 682 190M735 222 730 196"/>
+<path fill="#1d0f3e" d="M0 330V210L70 160 140 210V240H250V120H262V104H274V120H290V104H302V120H318V104H330V120H342V200H430V70L462 10 494 70V200H560V150H572V136H584V150H600V136H612V150H626V230H760L800 150 840 230H930V190L965 120 1000 190V250H1200V330z"/>
+<path fill="#120828" d="M0 350V270L60 225 120 270V290H200L262 232 324 290H400V262H520L575 205 630 262V300H740V282H752V262H760V282H772V300H880L950 222 1020 300H1090V255L1130 210 1170 255V300H1200V350z"/>
+<path stroke="#120828" stroke-width="7" fill="none" d="M700 350V240L660 200M700 270 735 222M700 252 682 190M735 222 730 196"/>
 <path fill="#a8602a" d="M256 262h12v16h-12zM570 238h10v15h-10zM945 258h12v16h-12z"/>
-<rect id="ground" y="345" width="1200" height="85" fill="#34302d"/><path stroke="#0b0a0a" stroke-width="3" d="M0 346H1200"/>
-<g id="hunter"><path fill="url(#r)" d="M14-64 330-130V0H60z"/><use href="#man" fill="#080707" stroke="#080707"/><circle cx="15" cy="-64" r="5" fill="#ff4a36"/></g>
-<g transform="translate(850 352)"><path fill="url(#w)" d="M14-64 350-140V0H60z"/><use href="#man" fill="#080707" stroke="#080707"/><circle cx="15" cy="-64" r="5" fill="#ffc27a"/></g>
+<rect id="ground" y="345" width="1200" height="85" fill="#33205f"/><path stroke="#0d0620" stroke-width="3" d="M0 346H1200"/>
+<g id="hunter"><path fill="url(#r)" d="M14-64 330-130V0H60z"/><use href="#man" fill="#0a0518" stroke="#0a0518"/><circle cx="15" cy="-64" r="5" fill="#ff4a36"/></g>
+<g transform="translate(850 352)"><path fill="url(#w)" d="M14-64 350-140V0H60z"/><use href="#man" fill="#0a0518" stroke="#0a0518"/><circle cx="15" cy="-64" r="5" fill="#ffc27a"/></g>
 </svg>
 <main><div class="in">
 <p class="back"><a href="../">Survival Game</a></p><h1>The sounds</h1>
@@ -153,9 +153,22 @@ const S=[{"p": "Footsteps/Stone/Step_Stone_Run", "g": "Footsteps", "n": 6, "l": 
 {"p": "Objects/Drag_Wood_Loop", "g": "Objects", "n": 0, "l": true, "d": "A crate dragged over stone, loops while it moves"},
 {"p": "Objects/Drag_Stop", "g": "Objects", "n": 3, "l": false, "d": "A dragged crate grinds to a halt"},
 {"p": "Objects/Pot_Knock", "g": "Objects", "n": 3, "l": false, "d": "A clay jug is nudged off its table"},
-{"p": "Objects/Pot_Break", "g": "Objects", "n": 4, "l": false, "d": "A clay jug shatters on stone"}];
+{"p": "Objects/Pot_Break", "g": "Objects", "n": 4, "l": false, "d": "A clay jug shatters on stone"},
+{"p": "Abilities/Mage_Freeze_Charge", "g": "Abilities", "n": 0, "l": false, "d": "ice crackles in the hand before the bolt (0.3 s)"},
+{"p": "Abilities/Mage_Freeze_Shot", "g": "Abilities", "n": 2, "l": false, "d": "the ice bolt leaves the hand"},
+{"p": "Abilities/Mage_Freeze_Flyby", "g": "Abilities", "n": 2, "l": false, "d": "the bolt passes close by"},
+{"p": "Abilities/Mage_Freeze_Hit", "g": "Abilities", "n": 4, "l": false, "d": "the bolt freezes someone, a ringing crack"},
+{"p": "Abilities/Mage_Freeze_Thaw", "g": "Abilities", "n": 2, "l": false, "d": "ice creaks, drips and lets go (2 s, breaks free at the end)"},
+{"p": "Abilities/Mage_Parchment_Rustle", "g": "Abilities", "n": 3, "l": false, "d": "the parchment map is lifted"},
+{"p": "Abilities/Mage_Faint_Bell", "g": "Abilities", "n": 0, "l": false, "d": "You were seen: one small, faint bell far away"},
+{"p": "Abilities/Skill_Ready_Breath", "g": "Abilities", "n": 0, "l": false, "d": "A skill is ready again: one deep, settled breath"},
+{"p": "Abilities/Berserk_Step_Heavy", "g": "Abilities", "n": 6, "l": false, "d": "a heavy running step"},
+{"p": "Abilities/Berserk_Roar", "g": "Abilities", "n": 3, "l": false, "d": "the roar 0.4 s before the wall bursts"},
+{"p": "Abilities/Berserk_Grunt", "g": "Abilities", "n": 3, "l": false, "d": "only you hear this, no wall in reach"},
+{"p": "Abilities/Wall_Crash_Stone", "g": "Abilities", "n": 3, "l": false, "d": "A stone wall bursts apart"},
+{"p": "Abilities/Wall_Rubble", "g": "Abilities", "n": 4, "l": false, "d": "Pieces of the wall still falling and settling"}];
 const $=i=>document.getElementById(i),ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const by=Object.fromEntries(S.map(s=>[s.p,s])),col={Stone:'#34302d',Wood:'#4b3322',Grass:'#26331d',Gravel:'#46403a',Mud:'#33261b',Leaves:'#4a3218',Rock:'#292523'};
+const by=Object.fromEntries(S.map(s=>[s.p,s])),col={Stone:'#33205f',Wood:'#4b3322',Grass:'#26331d',Gravel:'#4a3180',Mud:'#33261b',Leaves:'#4a3218',Rock:'#2b1857'};
 $('surf').innerHTML=Object.keys(col).map(s=>`<option>${s}</option>`).join('');
 let ac,out;const cache={},last={};
 const ctx=()=>{if(!ac){ac=new AudioContext();out=ac.createDynamicsCompressor();out.threshold.value=-6;out.ratio.value=8;const vol=ac.createGain();vol.gain.value=.8;out.connect(vol).connect(ac.destination)}ac.resume();return ac};
@@ -448,7 +461,42 @@ const M={"Footsteps/Stone/Step_Stone_Run_01":["footsteps",0,17772],
 "Objects/Pot_Break_01":["objects",1253920,72000],
 "Objects/Pot_Break_02":["objects",1326400,72000],
 "Objects/Pot_Break_03":["objects",1398880,72000],
-"Objects/Pot_Break_04":["objects",1471360,72000]};// sound: [file, first sample, samples]
+"Objects/Pot_Break_04":["objects",1471360,72000],
+"Abilities/Mage_Freeze_Charge":["abilities",1234692,14400],
+"Abilities/Mage_Freeze_Shot_01":["abilities",1249572,39362],
+"Abilities/Mage_Freeze_Shot_02":["abilities",1289414,39362],
+"Abilities/Mage_Freeze_Flyby_01":["abilities",1329256,33600],
+"Abilities/Mage_Freeze_Flyby_02":["abilities",1363336,33600],
+"Abilities/Mage_Freeze_Hit_01":["abilities",1397416,77426],
+"Abilities/Mage_Freeze_Hit_02":["abilities",1475322,77423],
+"Abilities/Mage_Freeze_Hit_03":["abilities",1553225,77522],
+"Abilities/Mage_Freeze_Hit_04":["abilities",1631227,77423],
+"Abilities/Mage_Freeze_Thaw_01":["abilities",1709130,96000],
+"Abilities/Mage_Freeze_Thaw_02":["abilities",1805610,96000],
+"Abilities/Mage_Parchment_Rustle_01":["abilities",1902090,40800],
+"Abilities/Mage_Parchment_Rustle_02":["abilities",1943370,25920],
+"Abilities/Mage_Parchment_Rustle_03":["abilities",1969770,32554],
+"Abilities/Mage_Faint_Bell":["abilities-stereo",86884,159237],
+"Abilities/Skill_Ready_Breath":["abilities",2002804,116639],
+"Abilities/Berserk_Step_Heavy_01":["abilities",2119923,24724],
+"Abilities/Berserk_Step_Heavy_02":["abilities",2145127,26400],
+"Abilities/Berserk_Step_Heavy_03":["abilities",2172007,26400],
+"Abilities/Berserk_Step_Heavy_04":["abilities",2198887,26400],
+"Abilities/Berserk_Step_Heavy_05":["abilities",2225767,26400],
+"Abilities/Berserk_Step_Heavy_06":["abilities",2252647,26400],
+"Abilities/Berserk_Roar_01":["abilities",2279527,70171],
+"Abilities/Berserk_Roar_02":["abilities",2350178,70010],
+"Abilities/Berserk_Roar_03":["abilities",2420668,70136],
+"Abilities/Berserk_Grunt_01":["abilities",2491284,31946],
+"Abilities/Berserk_Grunt_02":["abilities",2523710,29714],
+"Abilities/Berserk_Grunt_03":["abilities",2553904,35207],
+"Abilities/Wall_Crash_Stone_01":["abilities",2589591,144000],
+"Abilities/Wall_Crash_Stone_02":["abilities",2734071,144000],
+"Abilities/Wall_Crash_Stone_03":["abilities",2878551,143198],
+"Abilities/Wall_Rubble_01":["abilities",3022229,101279],
+"Abilities/Wall_Rubble_02":["abilities",3123988,101437],
+"Abilities/Wall_Rubble_03":["abilities",3225905,120000],
+"Abilities/Wall_Rubble_04":["abilities",3346385,98957]};// sound: [file, first sample, samples]
 const RATE={'footsteps':48000,'movement':48000,'breath':48000,'whispers-stereo':48000,'tag':48000,'tag-stereo':48000,'abilities':48000,'abilities-stereo':48000,'rounds-stereo':48000,'chase-drums-loop':24000,'chase-close-loop':24000,'wind-rush-loop':24000,'hide-loop':24000,'tension-stereo':48000,'menu':48000,'village-night-loop':24000,'forest-night-loop':24000,'castle-hall-loop':24000,'cave-loop':24000,'fire-loop':24000,'ambience':48000,'objects':48000};
 const sheet=k=>cache[k]??=fetch(k+'.flac').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>ctx().decodeAudioData(b)).catch(e=>{delete cache[k];$('msg').textContent='A sound could not be loaded. Check your connection and try again.';throw e});
 const load=async u=>{if(cache[u])return cache[u];const [k,a,n]=M[u],s=await sheet(k),q=s.sampleRate/RATE[k],i=Math.round(a*q),m=Math.floor(n*q),b=ctx().createBuffer(s.numberOfChannels,m,s.sampleRate);for(let c=0;c<s.numberOfChannels;c++)b.copyToChannel(s.getChannelData(c).subarray(i,i+m),c);return cache[u]=b};
@@ -476,7 +524,7 @@ $('you').onclick=e=>{const m=e.target.dataset.m;if(!m)return;const same=on.me&&m
 $('them').onclick=()=>on.them?halt('them'):start('them');
 const save=()=>ls.set('snd3-set',Object.fromEntries(['dist','surf','his','air'].map(i=>[i,$(i).value])));
 for(const i of ['dist','surf','his','air'])$(i).addEventListener('input',()=>{draw();mix();save()});
-const nice=p=>p.split('/').pop().replace(/^Step_/,'').replace(/_Loop$/,'').replace(/^Ghost_/,'Rogue: ').replaceAll('_',' ');
+const nice=p=>p.split('/').pop().replace(/^Step_/,'').replace(/_Loop$/,'').replace(/^Ghost_/,'Rogue_').replace(/^(Rogue|Mage|Berserk)_/,'$1: ').replaceAll('_',' ');
 $('list').innerHTML=[...new Set(S.map(s=>s.g))].map(g=>`<h2>${g}</h2><div class="cols">${S.filter(s=>s.g===g).map(s=>`<div class="item"><button class="play" data-p="${s.p}" aria-pressed="false">${nice(s.p)}</button><span>${s.d}${s.n>1?` (${s.n} versions)`:s.l?' (loops, press again to stop)':''}</span></div>`).join('')}</div>`).join('');
 const live={};
 $('list').onclick=async e=>{const b=e.target,p=b.dataset.p;
