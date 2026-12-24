@@ -8,7 +8,7 @@ A game of tag in a dark medieval city for 2 to 8 players, in development in Unre
 |---|---|
 | `models/` | Rogue, Mage and Berserk as `.glb` files, and the alley behind them |
 | `models/masks/` | The nine masks. Their origin is the middle of the head, in metres |
-| `film/` | The characters in a test copy of the game, 33 seconds, in two sizes |
+| `film/` | The characters in the game, filmed in a test copy, 33 seconds, in two sizes |
 | `city/` | Interactive map of the city, with a first-person walk through it |
 | `sounds/` | Listening page and the sounds, as lossless FLAC |
 | `ink.js` | The drawn look: flat light, printed dots, pen strokes, ink lines and misprinted colours |
@@ -29,7 +29,7 @@ Then open http://localhost:8000.
 
 ## Credits
 
-- Surfaces in the game picture: [Poly Haven](https://polyhaven.com/) (CC0)
+- Surfaces of the city in the film and the game pictures: [Poly Haven](https://polyhaven.com/) (CC0)
 - Sounds: built from CC0 recordings, listed with their creators in [`sounds/credits.csv`](sounds/credits.csv)
 - [three.js](https://threejs.org/) and [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT)
 - Fonts: SIL Open Font License, texts in `fonts/`
