@@ -9,9 +9,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // head = middle of the skull in the standing pose, in metres; hs = how much larger than a real head
 const WHO = {
-  rogue: { name: 'Rogue', mask: 'fox', head: [0, 1.687, .062], hs: 1.12, skills: [['Smoke bomb', 'A thick cloud that hides everyone inside it.'], ['Soft steps', 'Footsteps carry half as far, but are never silent.']] },
-  mage: { name: 'Mage', mask: 'moon', head: [0, 1.687, .062], hs: 1.12, skills: [['Freeze', 'A bolt of ice that stops whoever it hits, friend or enemy.'], ['Parchment map', 'Every so often it shows opponents who are near.']] },
-  berserk: { name: 'Berserk', mask: 'devil', head: [0, 1.6937, .0687], hs: 1.1872, skills: [['Destroy wall', 'Smashes through weak walls and leaves a hole behind.'], ['Momentum', 'Gets faster while running without sharp turns.']] },
+  rogue: { name: 'Rogue', mask: 'fox', head: [0, 1.726, .0698], hs: 1.12, skills: [['Smoke bomb', 'A thick cloud that hides everyone inside it.'], ['Soft steps', 'Footsteps carry half as far, but are never silent.']] },
+  mage: { name: 'Mage', mask: 'moon', head: [0, 1.8043, .0628], hs: 1.12, skills: [['Freeze', 'A bolt of ice that stops whoever it hits, friend or enemy.'], ['Parchment map', 'Every so often it shows opponents who are near.']] },
+  berserk: { name: 'Berserk', mask: 'devil', head: [0, 1.8656, .0789], hs: 1.1872, skills: [['Destroy wall', 'Smashes through weak walls and leaves a hole behind.'], ['Momentum', 'Gets faster while running without sharp turns.']] },
 };
 const MASK = {
   fox: ['Fox', 'Red brush marks and a white muzzle.'], raven: ['Raven', 'A plague doctor’s beak with brass rings.'], moon: ['Moon', 'A sleeping face in a golden crescent.'],
@@ -40,7 +40,7 @@ scene.add(sky, moon, rim, rim.target, lamp, own, ...torches);
 let count = 0; const flames = [];
 const paint = (o, person) => {
   const m = o.material, hot = m.emissive.r + m.emissive.g + m.emissive.b > 0; if (m.userData.n) return;
-  m.userData.n = ++count; if (hot && m.name === 'flame') m.color.set(0); m.metalness = 0; m.roughness = .85; m.side = person ? T.FrontSide : T.DoubleSide; if (m.name === 'flame') flames.push(m); inked(m, (person ? 90 + count * 7 % 160 : 8 + count * 3 % 50) / 255, hot);
+  m.userData.n = ++count; if (hot && m.name === 'flame') m.color.set(0); m.metalness = 0; if (m.map) { m.map.generateMipmaps = false; m.map.minFilter = m.map.magFilter = T.LinearFilter; } m.roughness = .85; m.side = person ? T.FrontSide : T.DoubleSide; if (m.name === 'flame') flames.push(m); inked(m, (person ? 90 + count * 7 % 160 : 8 + count * 3 % 50) / 255, hot);
 };
 
 // the lantern in your hand: an iron cage around a flame
@@ -115,12 +115,12 @@ function size() {
   // keep the figure in the space beside the text
   const left = wide ? panel.getBoundingClientRect().right : 0; cam.setViewOffset(W, H, -left / 2, 0, W, H); cam.updateProjectionMatrix(); if (!on && model) draw(0);
 }
-const span = () => { const free = wide ? W - panel.getBoundingClientRect().right : W, t = Math.tan(cam.fov * Math.PI / 360) * 2; return near ? Math.max(.95 / t, .8 / (t * free / H)) : Math.min(5.6, Math.max(2.35 / t, 1.5 / (t * free / H))); };
+const span = () => { const free = wide ? W - panel.getBoundingClientRect().right : W, t = Math.tan(cam.fov * Math.PI / 360) * 2; return near ? Math.max(.95 / t, .8 / (t * free / H)) : Math.min(5.6, Math.max(2.5 / t, 1.5 / (t * free / H))); };
 
 let last = 0, on = false, seen = true, clock = 0; const spot = new T.Vector3(), warmC = new T.Color(1, .55, .16), redC = new T.Color(1, .10, .06);
 function draw(dt) {
   clock += dt; if (!calm) mixer?.update(dt);
-  const e = calm ? 1 : 1 - Math.exp(-dt * 7), tl = near ? eyes() + .02 : 1.0;
+  const e = calm ? 1 : 1 - Math.exp(-dt * 7), tl = near ? eyes() + .02 : 1.04;
   yaw += (yawTo - yaw) * e; dist += (span() - dist) * e; look += (tl - look) * e; hand.lerp(aim, calm ? 1 : 1 - Math.exp(-dt * 9));
   turn.rotation.y = yaw; cam.position.set(0, look + Math.sin(tilt) * dist, Math.cos(tilt) * dist); cam.lookAt(0, look, 0); scene.updateMatrixWorld(); cam.updateMatrixWorld();
   lantern.position.copy(hand); lantern.scale.setScalar(near ? .6 : 1.25); lamp.position.copy(hand); lamp.position.z += .02; lantern.rotation.z = calm ? 0 : (hand.x - aim.x) * .5 + Math.sin(clock * 1.7) * .04;

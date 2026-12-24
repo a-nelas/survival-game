@@ -6,15 +6,16 @@ A game of tag in a dark medieval city for 2 to 8 players, in development in Unre
 
 | Folder | What it holds |
 |---|---|
-| `models/` | Rogue, Mage and Berserk as `.glb` files with a standing and a running animation, and the alley behind them |
+| `models/` | Rogue, Mage and Berserk as `.glb` files, and the alley behind them |
 | `models/masks/` | The nine masks. Their origin is the middle of the head, in metres |
+| `film/` | The characters in a test copy of the game, 33 seconds, in two sizes |
 | `city/` | Interactive map of the city, with a first-person walk through it |
 | `sounds/` | Listening page and the sounds, as lossless FLAC |
 | `ink.js` | The drawn look: flat light, printed dots, pen strokes, ink lines and misprinted colours |
 | `vendor/` | three.js and the mesh decoder |
 | `fonts/` | New Rocker and IM Fell English |
 
-The masked characters and the drawn look are new and not in the game yet. The models use meshopt compression, so a program that opens them has to support it. three.js does.
+The characters are the game's own models, with a standing and a running animation made for this page. The models use meshopt compression, so a program that opens them has to support it. three.js does.
 
 ## Run it on your computer
 
